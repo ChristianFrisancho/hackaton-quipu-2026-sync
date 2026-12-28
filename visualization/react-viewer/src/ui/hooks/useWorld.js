@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { resolveAssetUrl } from "../../adapters/http/apiBase.js";
 
 // Load a record's model into the scene. `world` is what the page may read (cords, reading order); `status` is the message
 // shown over the stage while there is nothing to see. Arriving at a group skips the replay: the whole quipu appears at
@@ -16,7 +17,7 @@ export function useWorld(scene, { data, error, atGroup }) {
       return undefined;
     }
     let current = true;
-    const url = data.model_url.startsWith("/") ? data.model_url : `/${data.model_url}`;
+    const url = resolveAssetUrl(data.model_url);
     scene
       .load(url, data.groups, { still: atGroup, expanded: data.layout === "expanded" })
       .then((loaded) => {

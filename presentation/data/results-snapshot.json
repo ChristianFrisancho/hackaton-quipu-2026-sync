@@ -1,6 +1,6 @@
 {
   "description": "Numbers quoted in the paper and the pitch, with where each comes from. build.py turns them into LaTeX macros (presentation/generated/results.tex). Edit here, never in the .tex files.",
-  "snapshot_date": "2026-11-28",
+  "snapshot_date": "2026-12-28",
   "corpus_revision": "00f56d77fd021ead55177dd046c34340638c2609",
   "sources": {
     "evidence": {
@@ -37,6 +37,33 @@
       "outputs": ["dataset/processed/huanuco-specificity.json"],
       "docs": ["docs/research/2026-11-28-analysis-status-and-specificity.md"],
       "note": "Run on 2026-11-28 with 9,999 shuffles, seed 1552. Self-contained re-implementation of the pair rule; it reproduces the counts of analysis/run.py (3,756 / 1,040 / 972 windows, 344 matches in 130 records, placebos 396 and 110). p is floored at 1/10,000."
+    },
+    "level1": {
+      "branch": "main",
+      "commit": "3ce1f33",
+      "commands": [
+        "python3 -I -X utf8 analysis/quipu/build_features.py",
+        "python3 -I -X utf8 analysis/quipu/build_similarity.py",
+        "python3 -I -X utf8 analysis/quipu/front_export.py",
+        "python3 -I -X utf8 analysis/quipu/report_s1.py",
+        "python3 -I -X utf8 analysis/quipu/report_s2.py",
+        "python3 -m pytest analysis/quipu/tests -q"
+      ],
+      "outputs": [
+        "dataset/processed/level-one/features_ficha.parquet",
+        "dataset/processed/level-one/similarities.parquet",
+        "dataset/processed/level-one/similarity_matrix.parquet",
+        "dataset/processed/level-one/scores.parquet",
+        "dataset/processed/level-one/front/huanuco-ranking.json",
+        "dataset/processed/group-patterns.json"
+      ],
+      "docs": [
+        "analysis/quipu/README.md",
+        "docs/level-one/s1-reporte.md",
+        "docs/level-one/s2-reporte.md",
+        "docs/level-one/diccionario-de-datos.md"
+      ],
+      "note": "Primary explainable analysis by Juan Aquino Espinoza (analysis/quipu/), verified end-to-end on 2026-12-28 (27/27 pytest tests passing). No within-record permutation null has been run across the 500-record ranking yet; ranks are descriptive."
     }
   },
   "corpus": {
@@ -266,7 +293,9 @@
     "model_median_ms": 32,
     "largest_record_cords": 1831,
     "largest_record_seconds": 0.91,
-    "knots_past_cord_end": 337
+    "knots_past_cord_end": 337,
+    "react_tests": 15,
+    "timeline_tests": 8
   },
   "specificity": {
     "permutations": 9999,
@@ -598,5 +627,205 @@
         "block_share_pct": 48.8
       }
     ]
+  },
+  "level1": {
+    "records": 588,
+    "records_with_pendants": 586,
+    "evaluable": 500,
+    "not_evaluable": 88,
+    "evaluable_min_pct": 50,
+    "model_pendants": 26,
+    "model_total": 4028,
+    "model_blocks": 12,
+    "murra_total": 3938,
+    "intrinsic_variables": 41,
+    "similarities": 15,
+    "weight_core": 1,
+    "weight_support": 0.5,
+    "weight_color": 0.25,
+    "align_tolerance_pct": 25,
+    "self_score": 1,
+    "murra_score": 0.923,
+    "shuffled_align": 0.479,
+    "shuffled_pairs": 0.384,
+    "known_pairs": 8,
+    "known_pairs_detected": 6,
+    "known_pairs_p": 0.032,
+    "known_pairs_permutations": 30,
+    "random_pairs": 300,
+    "random_median": 0.25,
+    "random_p95": 0.629,
+    "random_max": 1,
+    "score_median": 0.46,
+    "score_p75": 0.512,
+    "score_max": 0.65,
+    "top_quipu": "QU0150",
+    "top_okr": "KH0154",
+    "top_alias": "UR1138 / AS138",
+    "top_provenance": "Ica",
+    "top_pendants": 35,
+    "top_total": 4354,
+    "top_score": 0.65,
+    "top_aligned": 18,
+    "top_within": 13,
+    "top_blocks_first": "B03",
+    "top_blocks_last": "B10",
+    "top_example": {
+      "garrisons_candidate": "160, 160",
+      "garrisons_model": "200, 200",
+      "weavers_candidate": "450",
+      "weavers_model": "400",
+      "herders_candidate": "220",
+      "herders_model": "240",
+      "producers_candidate": "50, 50, 60, 40",
+      "producers_model": "40, 40, 60, 40",
+      "tambo_candidate": "84, 50, 45",
+      "tambo_model": "68, 40, 40"
+    },
+    "level2_candidates": {
+      "kh0127_rank": 23,
+      "kh0127_score": 0.575,
+      "others_rank_best": 104,
+      "others_rank_worst": 267
+    },
+    "sensitivity": {
+      "of": 10,
+      "order_only": 6,
+      "blocks_only": 1,
+      "no_color": 7,
+      "equal_weights": 4,
+      "core_only": 7
+    },
+    "size_rho": {
+      "blocks12": 0.687,
+      "align_rel": 0.769,
+      "color_bound": -0.846
+    },
+    "export": {
+      "groups": 5086,
+      "groups_total": 5095,
+      "neighbors": 8,
+      "weight_order": 1,
+      "weight_pairs": 1,
+      "weight_round": 1,
+      "weight_scale": 0.5,
+      "weight_color": 0.25,
+      "total_weight": 3.75
+    },
+    "tests": 27,
+    "top": [
+      {
+        "rank": 1,
+        "quipu_id": "QU0150",
+        "okr_id": "KH0154",
+        "alias": "UR1138 / AS138",
+        "provenance": "Ica",
+        "score": 0.6504,
+        "aligned": 18,
+        "within": 13,
+        "direction": "directo",
+        "contrib": {
+          "sequence": 0.2422,
+          "blocks": 0.185,
+          "round": 0.0679,
+          "size": 0.1173,
+          "color": 0.0378
+        }
+      },
+      {
+        "rank": 2,
+        "quipu_id": "QU0442",
+        "okr_id": "KH0457",
+        "alias": "UR219",
+        "provenance": "Ica",
+        "score": 0.6339,
+        "aligned": 14,
+        "within": 11,
+        "direction": "directo",
+        "contrib": {
+          "sequence": 0.2321,
+          "blocks": 0.2002,
+          "round": 0.0772,
+          "size": 0.0778,
+          "color": 0.0465
+        }
+      },
+      {
+        "rank": 3,
+        "quipu_id": "QU0479",
+        "okr_id": "KH0494",
+        "alias": "UR258",
+        "provenance": "Incahuasi",
+        "score": 0.6232,
+        "aligned": 16,
+        "within": 10,
+        "direction": "inverso",
+        "contrib": {
+          "sequence": 0.2384,
+          "blocks": 0.1935,
+          "round": 0.0387,
+          "size": 0.1084,
+          "color": 0.0444
+        }
+      },
+      {
+        "rank": 4,
+        "quipu_id": "QU0431",
+        "okr_id": "KH0446",
+        "alias": "UR208",
+        "provenance": "Pachacamac",
+        "score": 0.6217,
+        "aligned": 16,
+        "within": 7,
+        "direction": "inverso",
+        "contrib": {
+          "sequence": 0.2523,
+          "blocks": 0.1999,
+          "round": 0.0661,
+          "size": 0.063,
+          "color": 0.0403
+        }
+      },
+      {
+        "rank": 5,
+        "quipu_id": "QU0120",
+        "okr_id": "KH0123",
+        "alias": "UR1109 / AS109",
+        "provenance": "Ica",
+        "score": 0.6104,
+        "aligned": 11,
+        "within": 7,
+        "direction": "inverso",
+        "contrib": {
+          "sequence": 0.2124,
+          "blocks": 0.2038,
+          "round": 0.0743,
+          "size": 0.0796,
+          "color": 0.0402
+        }
+      }
+    ],
+    "evaluable_strong": 323,
+    "evaluable_strong_min_pct": 80,
+    "excluded_low_coverage": 85,
+    "excluded_no_pendants": 2,
+    "excluded_duplicate": 1,
+    "total_weight": 9.75,
+    "model_subs": 2,
+    "model_total_with_subs": 4058,
+    "comparisons_cords": 719082,
+    "comparisons_groups": 1864008,
+    "shuffled_halves": 0.318,
+    "shuffled_profile": 0.472,
+    "shuffled_blocks12": 0.856,
+    "shuffled_blocks5": 0.945,
+    "shuffled_runs": 10,
+    "top_first": 6,
+    "top_last": 33,
+    "top_coverage_pct": 50,
+    "model_round_mult20_pct": 88.5,
+    "model_round_mult40_pct": 69.2,
+    "model_round_pctl": 99.6,
+    "model_benford_cos": 0.574
   }
 }

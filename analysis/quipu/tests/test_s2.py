@@ -50,7 +50,7 @@ def test_murra_high(model):
 def test_align_tolerance_t9():
     a = np.array([400.0, 400, 150, 150])
     assert S.match_score(np.array([480.0]), np.array([400.0]))[0, 0] == 1.0   # +20 % dentro de T9
-    assert S.match_score(np.array([1000.0]), np.array([400.0]))[0, 0] == -1.0  # ×2,5
+    assert S.match_score(np.array([1000.0]), np.array([400.0]))[0, 0] == pytest.approx(-1.0)  # ×2,5
     assert S.match_score(np.array([np.nan]), np.array([400.0]))[0, 0] == 0.0   # NULL no evaluado
     assert S._sw(a, a)[0] == 4.0
 

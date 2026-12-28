@@ -1,6 +1,8 @@
 % Pitch content in both languages: \tr{English}{Spanish}. Numbers come from ../generated/results.tex.
 % Five minutes in ten slides; slides whose title starts with \cut are skipped for a three-minute slot.
-% The spoken script with timings is in script-en.md and script-es.md.
+% Primary analytical method: explainable Level 1 Huánuco similarity (analysis/quipu/, Juan Aquino Espinoza)
+% paired with procedural 3D reconstruction (analysis/reconstruction/, quipu_renderer) and React 3D viewer.
+% The spoken scripts with timings are in script-en.md and script-es.md.
 
 % ---------------------------------------------------------------- 1. Title
 \setage{0}
@@ -14,34 +16,32 @@
       {\color{inkmuted}\chronicle{Global Quipu Hackathon 2026}}\par\vspace{.25em}
       {\fellfamily\fontsize{27}{30}\selectfont \tr{Patterns in the knots}{Patrones en los nudos}\par}
       \vspace{.4em}
-      {\large \tr{Do archaeological quipus keep the shape of the 1549 Hu\'anuco account?}
-                 {¿Conservan los quipus arqueológicos la forma del registro de Hu\'anuco de 1549?}\par}
+      {\large \tr{Explainable variable-by-variable compatibility with the 1549 Hu\'anuco account}
+                 {Compatibilidad explicable, variable por variable, con el registro de Hu\'anuco de 1549}\par}
       \vspace{1.1em}
       \coinageemblem[.55]\hspace{.7em}%
       \begin{minipage}[b]{6.8cm}
         {\Large\chronicle{Coinage}}\par\vspace{.15em}
-        {\footnotesize\color{inkmuted}R.~J. Felix Aponte \textperiodcentered{} C.~M.~R. Frisancho Mayorga\\
-         G.~E. Romero Diez \textperiodcentered{} J. Aquino Espinoza}
+        {\footnotesize\color{inkmuted}J. Aquino Espinoza \textperiodcentered{} G.~E. Romero Diez\\
+         R.~J. Felix Aponte \textperiodcentered{} C.~M.~R. Frisancho Mayorga}
       \end{minipage}\par\vspace{.9em}
-      {\footnotesize\color{inkmuted}\tr{Cusco, Peru \& online \textperiodcentered{} November 27--29, 2026}
-        {Cusco, Perú y en línea \textperiodcentered{} 27--29 de noviembre de 2026}}};
+      {\footnotesize\color{inkmuted}\tr{MIT License \textperiodcentered{} CITATION.cff \textperiodcentered{} AWS Amplify ready}
+        {Licencia MIT \textperiodcentered{} CITATION.cff \textperiodcentered{} Listo para AWS Amplify}}};
   \end{tikzpicture}
 \end{frame}
 
 % ---------------------------------------------------------------- 2. Challenge
 \setage{1}
-\begin{frame}{\tr{The challenge: one account, two blocks}{El reto: un registro, dos bloques}}
+\begin{frame}{\tr{The challenge: one 1549 account, 719k cord comparisons}{El reto: un registro de 1549, 719 mil comparaciones}}
   \begin{columns}[T]
     \begin{column}{.5\textwidth}
       \begin{itemize}
-        \item \tr{In 1549 the Chupaychos of Hu\'anuco declared their labor services from a quipu.}
-                 {En 1549 los chupaychos de Hu\'anuco declararon sus servicios de trabajo a partir de un quipu.}
-        \item \tr{The modern reconstruction reads two blocks of three groups.}
-                 {La reconstrucción moderna lee dos bloques de tres grupos.}
-        \item \tr{\textbf{Our question (2):} which five archaeological quipus best keep that shape, and does the
-                  pattern survive a test against chance?}
-                 {\textbf{Nuestra pregunta (2):} ¿qué cinco quipus arqueológicos conservan mejor esa forma, y resiste el
-                  patrón una prueba contra el azar?}
+        \item \tr{In 1549 the Chupaychos of Hu\'anuco read their labor obligations from a quipu (\RLevelOneModelPendants{} pendants, \RLevelOneModelBlocks{} service blocks, total \RLevelOneModelTotal).}
+                 {En 1549 los chupaychos de Hu\'anuco leyeron sus servicios desde un quipu (\RLevelOneModelPendants{} colgantes, \RLevelOneModelBlocks{} bloques de servicio, total \RLevelOneModelTotal).}
+        \item \tr{Comparing \RLevelOneModelPendants{} cords against \RLevelOneEvaluable{} evaluable quipus takes \textbf{\RLevelOneComparisonsCords{}} cord pairs (and \textbf{\RLevelOneComparisonsGroups{}} group pairs).}
+                 {Comparar \RLevelOneModelPendants{} cuerdas contra \RLevelOneEvaluable{} quipus evaluables suma \textbf{\RLevelOneComparisonsCords{}} pares (y \textbf{\RLevelOneComparisonsGroups{}} entre grupos).}
+        \item \tr{\textbf{Question:} which quipus show compatible structure, numbers and relative color—with exact cord-level evidence?}
+                 {\textbf{Pregunta:} ¿qué quipus muestran estructura, números y color relativo compatibles, con evidencia cuerda por cuerda?}
       \end{itemize}
     \end{column}
     \begin{column}{.46\textwidth}
@@ -58,198 +58,195 @@
         }
       \end{tikzpicture}
       \par\vspace{.3em}
-      {\footnotesize\color{inkmuted}\tr{The local block preserves 1,880, not 2,000.}{El bloque local conserva 1,880, no 2,000.}}
+      {\footnotesize\color{inkmuted}\tr{Local preserves 1,880 (580, not 700), plus 148 tambo.}{Local conserva 1,880 (580, no 700), más 148 del tambo.}}
     \end{column}
   \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------- 3. Corpus
+% ---------------------------------------------------------------- 3. Corpus & Hygiene
 \setage{2}
-\begin{frame}{\cut\tr{Gathering resources: the corpus}{Recolectando recursos: el corpus}}
+\begin{frame}{\cut\tr{Corpus discipline: 588 records to 500 evaluable}{Limpieza del corpus: de 588 fichas a 500 evaluables}}
   \begin{center}
     \begin{tikzpicture}
       \node[draw=ink, sketch, rounded corners=1pt, inner sep=7pt] {%
-        \iconscroll\ \RCorpusRecords\ \tr{quipus}{quipus}\quad\enspace
-        \iconcord\ \RCorpusCords\ \tr{cords}{cordones}\quad\enspace
-        \iconknot\ \RCorpusKnots\ \tr{knots}{nudos}\quad\enspace
-        \icongold\ \RCorpusPendantValuesKnownPct\,\% \tr{values known}{valores conocidos}};
+        \iconscroll\ \RLevelOneRecords\ \tr{records}{fichas}\quad\enspace
+        \iconcord\ \RLevelOneEvaluable\ \tr{evaluable}{evaluables}\quad\enspace
+        \iconknot\ \RLevelOneNotEvaluable\ \tr{excluded}{excluidas}\quad\enspace
+        \icongold\ \RLevelOneIntrinsicVariables\ \tr{features}{variables}};
     \end{tikzpicture}
   \end{center}
-  \vspace{.4em}
+  \vspace{.3em}
   \begin{itemize}
-        \item \tr{Open Quipu, revision \texttt{\RCorpusRevision}, read at \textbf{two sizes}: one number per pendant cord, and every knot, branch and color.}
-             {Open Quipu, revisión \texttt{\RCorpusRevision}, leído en \textbf{dos tamaños}: un número por colgante, y cada nudo, rama y color.}
-    \item \tr{\RCorpusRecordsWithPendants{} quipus have pendant cords; \RCorpusPendantValuesKnown{} of \RCorpusPendantValuesTotal{}
-             pendant values are recorded. \textbf{A missing value is never a zero.}}
-             {\RCorpusRecordsWithPendants{} quipus tienen colgantes; hay \RCorpusPendantValuesKnown{} de \RCorpusPendantValuesTotal{}
-             valores registrados. \textbf{Un valor faltante nunca es cero.}}
-    \item \tr{All \RCorpusRecordsReconstructed{} records rebuilt and checked against the source: \RReconstructionRecordsFailed{} failures.}
-             {Los \RCorpusRecordsReconstructed{} registros se reconstruyen y se verifican contra la fuente: \RReconstructionRecordsFailed{} fallas.}
+    \item \tr{\textbf{Medium edition} (read-only SQLite, rev.\ \texttt{\RCorpusRevision}): level-1 pendants only (\texttt{T, TPA, M, K, X} excluded; subsidiaries never added).}
+             {\textbf{Edición Medium} (SQLite solo lectura, rev.\ \texttt{\RCorpusRevision}): solo colgantes nivel 1 (sin \texttt{T, TPA, M, K, X}; subsidiarias aparte).}
+    \item \tr{\textbf{Missing is never zero:} \texttt{NULL} stays \texttt{NaN}, breaks pair adjacency, and flags partial blocks as ``$\ge x$ ($n$ of $m$)''.}
+             {\textbf{Vacío $\neq$ cero:} \texttt{NULL} queda \texttt{NaN}, rompe adyacencia en pares y reporta bloques como «$\ge x$ ($n$ de $m$)».}
+    \item \tr{\textbf{Quality gate (C1):} \RLevelOneNotEvaluable{} excluded (\RLevelOneExcludedLowCoverage{} with $<50\,\%$ values, \RLevelOneExcludedNoPendants{} without pendants, \RLevelOneExcludedDuplicate{} duplicate \texttt{QU0468=QU0137}) $\to$ \textbf{\RLevelOneEvaluable{} evaluable} (\RLevelOneEvaluableStrong{} $\ge 80\,\%$).}
+             {\textbf{Puerta C1:} \RLevelOneNotEvaluable{} excluidas (\RLevelOneExcludedLowCoverage{} con $<50\,\%$ valores, \RLevelOneExcludedNoPendants{} sin colgantes, \RLevelOneExcludedDuplicate{} duplicado \texttt{QU0468=QU0137}) $\to$ \textbf{\RLevelOneEvaluable{} evaluables} (\RLevelOneEvaluableStrong{} $\ge 80\,\%$).}
+    \item \tr{\textbf{Relative color only} (\texttt{A, B, C\dots} per record); Benford kept as flag only (Hu\'anuco itself gives \RLevelOneModelBenfordCos{} $<0.60$).}
+             {\textbf{Solo color relativo} (\texttt{A, B, C\dots} por ficha); Benford solo como bandera (Hu\'anuco da \RLevelOneModelBenfordCos{} $<0.60$).}
   \end{itemize}
 \end{frame}
 
-% ---------------------------------------------------------------- 4. Method
+% ---------------------------------------------------------------- 4. Method: 15 Explainable Variables
 \setage{3}
-\begin{frame}{\tr{Turning the model into a test}{Convertir el modelo en una prueba}}
+\begin{frame}{\tr{Method: 15 explainable questions in 5 families}{Método: 15 preguntas explicables en 5 familias}}
   \begin{columns}[T]
-    \begin{column}{.51\textwidth}
+    \begin{column}{.58\textwidth}
+      \small
       \begin{itemize}
-        \item \tr{\textbf{Pair rule:} two consecutive groups whose first share is
-                 $800/1500=\RModelShareStatePct\,\%$ or $800/1380=\RModelShareLocalPct\,\%$, $\pm\RModelPairTolerancePp$ points.}
-                 {\textbf{Regla del par:} dos grupos consecutivos cuya primera proporción es
-                 $800/1500=\RModelShareStatePct\,\%$ o $800/1380=\RModelShareLocalPct\,\%$, $\pm\RModelPairTolerancePp$ puntos.}
-        \item \tr{\textbf{Full template:} all six groups, each within $\pm\RModelFullTolerancePp$ points.}
-                 {\textbf{Plantilla completa:} los seis grupos, cada uno dentro de $\pm\RModelFullTolerancePp$ puntos.}
-        \item \tr{\textbf{Against chance:} shuffle values inside each quipu \RTestsPermutations{} times.}
-                 {\textbf{Contra el azar:} barajar los valores dentro de cada quipu \RTestsPermutations{} veces.}
-        \item \tr{\textbf{Placebos:} a generic 50/50 balance and a 70/30 split, tested the same way.}
-                 {\textbf{Placebos:} un equilibrio genérico 50/50 y una división 70/30, probados igual.}
+        \item \tr{\textbf{Order of values} ($w=4.5$): tolerant local alignment ($\pm\RLevelOneAlignTolerancePct\,\%$, direct \& reverse), rescaled alignment, 10-bin U-profile, homologous equal pairs, and head/closing-pair balance.}
+                 {\textbf{Orden de valores} ($w=4.5$): alineamiento local tolerante ($\pm\RLevelOneAlignTolerancePct\,\%$, directo e inverso), versión reescalada, perfil en U, pares gemelos y mitades/cierre.}
+        \item \tr{\textbf{The 12 services} ($w=2.0$): exact DP segmentation into \RLevelOneModelBlocks{} blocks (\texttt{B01--B12}), plus 7 and 5 blocks at half weight.}
+                 {\textbf{Los 12 servicios} ($w=2.0$): segmentación óptima en \RLevelOneModelBlocks{} bloques (\texttt{B01--B12}), más 7 y 5 a medio peso.}
+        \item \tr{\textbf{Round numbers} ($w=1.0$): multiples of 10, 20, 40 and 100 (Hu\'anuco = \RLevelOneModelRoundPctl{}th percentile).}
+                 {\textbf{Números redondos} ($w=1.0$): múltiplos de 10, 20, 40 y 100 (Hu\'anuco = percentil \RLevelOneModelRoundPctl).}
+        \item \tr{\textbf{Size \& total} ($w=1.5$): near 26 pendants (penalizes giants), round total ($k\cdot 1000$ or $k\cdot 100$), and scale.}
+                 {\textbf{Tamaño y total} ($w=1.5$): cerca de 26 cuerdas (frena gigantes), total redondo ($k\cdot 1000$ o $k\cdot 100$) y escala.}
+        \item \tr{\textbf{Relative color} ($w=0.75$): changes on block cuts, seriation, color cycle (lowest weight).}
+                 {\textbf{Color relativo} ($w=0.75$): cambios en límites de bloque, seriado y ciclo (menor peso).}
       \end{itemize}
     \end{column}
-    \begin{column}{.46\textwidth}
+    \begin{column}{.39\textwidth}
       \centering
-      \begin{tikzpicture}[font=\small, node distance=.28cm]
-        \tikzset{funnelbox/.style={draw=ink, sketch, minimum width=4.6cm, minimum height=.62cm, inner xsep=4pt, align=center}}
-        \node[funnelbox] (a) {\RFunnelPairWindows{} \tr{windows of two groups}{ventanas de dos grupos}};
-        \node[funnelbox, below=of a, minimum width=3.9cm] (b) {\RFunnelPairWindowsComplete{} \tr{with all values}{con todos los valores}};
-        \node[funnelbox, below=of b, minimum width=3.2cm] (c) {\RFunnelPairWindowsEvaluable{} \tr{evaluable}{evaluables}};
-        \node[below=.1cm of c, color=inkmuted, font=\footnotesize] {\tr{in}{en} \RFunnelPairRecordsEvaluable{} quipus};
-        \draw[->, ink] (a) -- (b); \draw[->, ink] (b) -- (c);
+      \begin{tikzpicture}[font=\footnotesize, node distance=.28cm]
+        \tikzset{fbox/.style={draw=ink, sketch, minimum width=4.4cm, minimum height=.64cm, inner sep=4pt, align=center}}
+        \node[fbox] (a) {\tr{9 noise sources excluded}{9 fuentes de ruido fuera}\\\scriptsize\tr{literal color, S/Z, recto/verso}{color literal, S/Z, recto/verso}};
+        \node[fbox, below=of a] (b) {\RLevelOneIntrinsicVariables{} \tr{features screened by $\rho$}{variables filtradas por $\rho$}};
+        \node[fbox, below=of b, fill=coingold!14] (c) {\textbf{\RLevelOneSimilarities{} \tr{scores in $[0,1]$}{notas en $[0,1]$} ($\sum w = \RLevelOneTotalWeight$)}\\\scriptsize\tr{NaN $\to 0$; exact JSON evidence}{NaN $\to 0$; evidencia exacta}};
+        \node[fbox, below=of c] (d) {\tr{Live weights + \emph{suman / restan}}{Pesos en vivo + \emph{suman / restan}}};
+        \draw[->, ink] (a) -- (b); \draw[->, ink] (b) -- (c); \draw[->, ink] (c) -- (d);
       \end{tikzpicture}
     \end{column}
   \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------- 5. Results
+% ---------------------------------------------------------------- 5. Results: Top 5 & Contributions
 \setage{4}
-\begin{frame}{\tr{What the corpus says}{Lo que dice el corpus}}
+\begin{frame}{\tr{Results: likeness to Hu\'anuco, variable by variable}{Resultados: parecido con Hu\'anuco, variable por variable}}
   \begin{columns}[T]
-    \begin{column}{.56\textwidth}
-      \begin{tikzpicture}[x=.162cm, y=.03cm, font=\footnotesize]
-        % share profile: dots are observed windows per 2-point bin, bands are 95 % of the shuffled corpora
-        \foreach \v in {0,40,80,120} {
-          \draw[inkfaint] (30,\v) -- (70,\v);
-          \node[left, color=inkmuted] at (30,\v) {\v};
+    \begin{column}{.52\textwidth}
+      \centering
+      \begin{tikzpicture}[x=6.4cm, y=.5cm]
+        \foreach \v in {0,.2,.4,.6} {
+          \draw[inkfaint] (\v,-.5) -- (\v,-5.5);
+          \node[below, font=\scriptsize, color=inkmuted] at (\v,-5.5) {\v};
         }
-        \foreach \v in {30,40,50,60,70} \node[below, color=inkmuted] at (\v,0) {\v\,\%};
-        \foreach \x/\obs/\mean/\lo/\hi in \RSpecificityProfileBins {
-          \fill[coingold!40] (\x+.15,\lo) rectangle (\x+1.85,\hi);
-          \draw[coingold!80!black, thick] (\x+.15,\mean) -- (\x+1.85,\mean);
-          \fill[ink] (\x+1,\obs) circle (2.2pt);
-        }
-        \foreach \v/\lab in {53.33/53, 57.97/58} {
-          \draw[terracotta, densely dashed, thick] (\v,0) -- (\v,126);
-          \node[above, color=terracotta] at (\v,126) {\lab\,\%};
-        }
-        \node[above, color=terracotta, anchor=south west] at (59.5,126) {\tr{Hu\'anuco}{Hu\'anuco}};
-        \node at (50,-26) {\tr{first group's share of the pair}{proporción del primer grupo en el par}};
-        \fill[ink] (32,118) circle (2.2pt); \node[anchor=west] at (33,118) {\tr{observed}{observado}};
-        \fill[coingold!40] (31.3,96) rectangle (32.7,108); \node[anchor=west] at (33,102) {\tr{chance (95 \%)}{azar (95 \%)}};
-      \end{tikzpicture}
+        \RLevelOneContribBars
+        \node[font=\scriptsize] at (.32,-6.5) {\tr{likeness to Hu\'anuco (Hu\'anuco $=\RLevelOneSelfScore$), by family}{parecido con Hu\'anuco (Hu\'anuco $=\RLevelOneSelfScore$), por familia}};
+      \end{tikzpicture}\par\vspace{.15em}
+      \parbox{\linewidth}{\centering\tiny\levelonelegend}
     \end{column}
-    \begin{column}{.42\textwidth}
+    \begin{column}{.45\textwidth}
+      \small
       \begin{itemize}
-        \item \tr{The Hu\'anuco pair appears \textbf{more than chance}: \RTestsPairFourWindowsObserved{} vs.\ \RTestsPairFourWindowsNullMean{}, $p=\RTestsPairFourWindowsP$.}
-                 {El par Hu\'anuco aparece \textbf{más que el azar}: \RTestsPairFourWindowsObserved{} vs.\ \RTestsPairFourWindowsNullMean{}, $p=\RTestsPairFourWindowsP$.}
-        \item \tr{But the peak sits at \textbf{50/50} and is symmetric. Beyond it, Hu\'anuco's own band is \textbf{at chance} (\RSpecificityHuanucoOnlyObserved{} vs.\ \RSpecificityHuanucoOnlyNullMean{}).}
-                 {Pero el pico está en \textbf{50/50} y es simétrico. Fuera de él, la banda propia de Hu\'anuco está \textbf{al azar} (\RSpecificityHuanucoOnlyObserved{} vs.\ \RSpecificityHuanucoOnlyNullMean{}).}
-        \item \tr{\textbf{No quipu} has the full six-group template; a four-group version is \textbf{\RSpecificityTwoBlockGenericExcess$\times$ chance}.}
-                 {\textbf{Ningún quipu} tiene la plantilla completa de seis grupos; una versión de cuatro grupos es \textbf{\RSpecificityTwoBlockGenericExcess$\times$ el azar}.}
+        \item \tr{Corpus median \RLevelOneScoreMedian, p75 \RLevelOneScorePSevenFive, max \textbf{\RLevelOneScoreMax{} of 1}: compatibility is \textbf{partial and by stretches}.}
+                 {Mediana \RLevelOneScoreMedian, p75 \RLevelOneScorePSevenFive, máximo \textbf{\RLevelOneScoreMax{} de 1}: parecido \textbf{parcial y por tramos}.}
+        \item \tr{\textbf{\RLevelOneTopQuipu\,/\,\RLevelOneTopOkr} (\RLevelOneTopProvenance, \RLevelOneTopPendants{} cords, 100\,\% values, total \RLevelOneTopTotal): \textbf{\RLevelOneTopWithin{} of \RLevelOneTopAligned{}} cords within $\pm\RLevelOneAlignTolerancePct\,\%$ in model order (\RLevelOneTopBlocksFirst--\RLevelOneTopBlocksLast).}
+                 {\textbf{\RLevelOneTopQuipu\,/\,\RLevelOneTopOkr} (\RLevelOneTopProvenance, \RLevelOneTopPendants{} cuerdas, 100\,\% valores, total \RLevelOneTopTotal): \textbf{\RLevelOneTopWithin{} de \RLevelOneTopAligned{}} cuerdas a $\pm\RLevelOneAlignTolerancePct\,\%$ en orden (\RLevelOneTopBlocksFirst--\RLevelOneTopBlocksLast).}
+        \item \tr{Example: garrisons \RLevelOneTopExampleGarrisonsCandidate$\leftrightarrow$\RLevelOneTopExampleGarrisonsModel, weavers \RLevelOneTopExampleWeaversCandidate$\leftrightarrow$\RLevelOneTopExampleWeaversModel, herders \RLevelOneTopExampleHerdersCandidate$\leftrightarrow$\RLevelOneTopExampleHerdersModel.}
+                 {Ejemplo: guarniciones \RLevelOneTopExampleGarrisonsCandidate$\leftrightarrow$\RLevelOneTopExampleGarrisonsModel, tejedores \RLevelOneTopExampleWeaversCandidate$\leftrightarrow$\RLevelOneTopExampleWeaversModel, pastores \RLevelOneTopExampleHerdersCandidate$\leftrightarrow$\RLevelOneTopExampleHerdersModel.}
+        \item \tr{Size-bias alert: 287-cord \texttt{QU0120} scores 0.99 on blocks ($\rho=\RLevelOneSizeRhoBlocksOneTwo$), but 0.00 on cardinality and drops to \#21 in order-only weights.}
+                 {Sesgo de tamaño: \texttt{QU0120} (287c) saca 0.99 en bloques ($\rho=\RLevelOneSizeRhoBlocksOneTwo$), pero 0.00 en tamaño y cae al \#21 en solo orden.}
       \end{itemize}
     \end{column}
   \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------- 6. Candidates
-\begin{frame}{\tr{Five candidates, kept provisional}{Cinco candidatos, provisionales}}
+% ---------------------------------------------------------------- 6. Leading Candidate Evidence
+\setage{4}
+\begin{frame}{\tr{Leading candidate: QU0150 / KH0154 (Ica)}{Candidato líder: QU0150 / KH0154 (Ica)}}
   \begin{columns}[T]
-    \begin{column}{.55\textwidth}
+    \begin{column}{.53\textwidth}
       \scriptsize
-      \setlength{\tabcolsep}{2.7pt}
-      \begin{tabular}{@{}rlcccccr@{}}
-        \# & \tr{Quipu}{Quipu} & \tr{Score}{Punt.} & \tr{Str.}{Estr.} & \tr{Num.}{Núm.} & \tr{Col.}{Col.} & \tr{Cords}{Cord.} & \tr{Control}{Control} \\
+      \setlength{\tabcolsep}{3pt}
+      \begin{tabular}{@{}rlllcc@{}}
+        \# & Quipu & Alias & \tr{Provenance}{Procedencia} & $S_f$ & \tr{Aligned}{Alineado} \\
         \hline
-        \RCandidateRows
+        \RLevelOneTopRows
       \end{tabular}
       \par\vspace{.7em}
       \footnotesize
-      \tr{Score blends structure, numbers and color (\RRankingWeights). \emph{Control}: how many of \RRankingShuffles{} shuffles of the
-          same quipu score as high; lower is better. Only \textbf{KH0127} clearly beats its own shuffles.}
-         {El puntaje combina estructura, números y color (30/40/30). \emph{Control}: cuántas de \RRankingShuffles{} barajas del
-          mismo quipu puntúan igual o más; menos es mejor. Solo \textbf{KH0127} supera claramente a sus barajas.}
+      \begin{itemize}
+        \item \tr{\textbf{What adds to \RLevelOneTopQuipu:} pairs (0.60), alignment (0.49), cardinality (0.73), roundness (0.66), scale (0.87).}
+                 {\textbf{Qué suma a \RLevelOneTopQuipu:} pares (0.60), alineamiento (0.49), tamaño (0.73), redondez (0.66), escala (0.87).}
+        \item \tr{\textbf{What subtracts:} color cycle (0.00) and full U-profile (0.40).}
+                 {\textbf{Qué resta:} ciclo de color (0.00) y perfil completo (0.40).}
+        \item \tr{\textbf{Stability:} \RLevelOneSensitivityNoColor/\RLevelOneSensitivityOf{} top-10 persist without color, \RLevelOneSensitivityOrderOnly/\RLevelOneSensitivityOf{} under order-only, only \RLevelOneSensitivityBlocksOnly/\RLevelOneSensitivityOf{} under blocks-only.}
+                 {\textbf{Estabilidad:} \RLevelOneSensitivityNoColor/\RLevelOneSensitivityOf{} del top 10 se mantienen sin color, \RLevelOneSensitivityOrderOnly/\RLevelOneSensitivityOf{} en solo orden y solo \RLevelOneSensitivityBlocksOnly/\RLevelOneSensitivityOf{} en solo bloques.}
+      \end{itemize}
     \end{column}
-    \begin{column}{.42\textwidth}
+    \begin{column}{.44\textwidth}
       \centering
       \corpusfigure{width=\linewidth}{top-candidate-window.png}\par
-      {\scriptsize\color{inkmuted}KH0127, \tr{cords}{cordones} \#82--107, \tr{print layout: every knot countable}{diseño de impresión: cada nudo se cuenta}}
+      {\scriptsize\color{inkmuted}\RLevelOneTopQuipu\,/\,\RLevelOneTopOkr, \tr{cords}{cordones} \#\RLevelOneTopFirst--\RLevelOneTopLast{} (\RLevelOneTopBlocksFirst--\RLevelOneTopBlocksLast), \tr{print layout: every knot countable}{diseño de impresión: cada nudo se cuenta}}
     \end{column}
   \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------- 7. Visual engine
+% ---------------------------------------------------------------- 7. Validation & Honest Limits
+\setage{4}
+\begin{frame}{\cut\tr{Validation: proving order matters—and what remains}{Validación: probar que el orden importa y qué falta}}
+  \begin{itemize}
+    \item \tr{\textbf{Sanity (V7, \RLevelOneShuffledRuns{} shuffles of Hu\'anuco):} self-score $=\RLevelOneSelfScore$. Shuffling values+colors drops every order metric (\texttt{s\_align} $\to\RLevelOneShuffledAlign$, \texttt{s\_pairs} $\to\RLevelOneShuffledPairs$, \texttt{s\_halves} $\to\RLevelOneShuffledHalves$) while keeping distribution metrics at \RLevelOneSelfScore.}
+             {\textbf{Sanidad (V7, \RLevelOneShuffledRuns{} barajadas de Hu\'anuco):} autopuntaje $=\RLevelOneSelfScore$. Al barajar caen todas las métricas de orden (\texttt{s\_align} $\to\RLevelOneShuffledAlign$, \texttt{s\_pairs} $\to\RLevelOneShuffledPairs$, \texttt{s\_halves} $\to\RLevelOneShuffledHalves$) y distribución queda en \RLevelOneSelfScore.}
+    \item \tr{\textbf{Reconstruction robustness (V6):} Murra's direct reading (total \RLevelOneMurraTotal) scores \textbf{\RLevelOneMurraScore} against the official model.}
+             {\textbf{Robustez (V6):} la lectura directa de Murra (total \RLevelOneMurraTotal) obtiene \textbf{\RLevelOneMurraScore} contra el modelo oficial.}
+    \item \tr{\textbf{Known related pairs (V4, \RLevelOneKnownPairsPermutations{} shuffles + \RLevelOneRandomPairs{} random pairs):} \texttt{align\_local} recovers \textbf{\RLevelOneKnownPairsDetected{} of \RLevelOneKnownPairs} published pairs (\pv{\RLevelOneKnownPairsP}, 92nd--99th percentile): Puruchuco same-level pairs, duplicate \texttt{QU0137/QU0468}, \texttt{AS159/AS173}, Laguna \texttt{UR006/UR009} (reverse).}
+             {\textbf{Pares históricos conocidos (V4, \RLevelOneKnownPairsPermutations{} barajadas + \RLevelOneRandomPairs{} al azar):} recupera \textbf{\RLevelOneKnownPairsDetected{} de \RLevelOneKnownPairs} pares reales (\pv{\RLevelOneKnownPairsP}, percentil 92--99): Puruchuco, duplicado \texttt{QU0137/QU0468}, \texttt{AS159/AS173}, Laguna \texttt{UR006/UR009} (inverso).}
+    \item \tr{\textbf{Pending (honest limit):} full 1,000-permutation null across all \RLevelOneEvaluable{} ranked records (with full alignment + 12-block search) to produce size-free $z$-scores and test \RLevelOneTopQuipu{} against chance.}
+             {\textbf{Pendiente (límite honesto):} nulo completo de 1,000 permutaciones sobre las \RLevelOneEvaluable{} fichas (repitiendo alineamiento + 12 bloques) para $z$-scores sin sesgo de tamaño.}
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 8. Visual engine & Amplify
 \setage{5}
-\begin{frame}{\tr{The wonder: 3D models built from the data}{La maravilla: modelos 3D construidos desde los datos}}
+\begin{frame}{\tr{The wonder: 3D models, 5,086 groups \& AWS Amplify}{La maravilla: modelos 3D, 5,086 grupos y AWS Amplify}}
   \begin{center}
     \begin{tikzpicture}[font=\footnotesize, node distance=.34cm,
         stage/.style={draw=ink, sketch, align=center, text width=2.15cm, minimum height=1.05cm, inner sep=3pt},
         flow/.style={->, ink, thick}]
-      \node[stage] (a) {\textbf{\tr{Source tables}{Tablas fuente}}\\\tr{cords, knots, colors}{cordones, nudos, colores}};
-      \node[stage, right=of a] (b) {\textbf{\tr{Scene}{Escena}}\\\tr{measured or inferred}{medido o inferido}};
-      \node[stage, right=of b] (c) {\textbf{\tr{Layout}{Disposición}}\\\tr{lengths and order kept}{largos y orden intactos}};
-      \node[stage, right=of c] (d) {\textbf{\tr{Meshes}{Mallas}}\\\tr{tubes and knot wraps}{tubos y vueltas de nudo}};
-      \node[stage, right=of d, fill=coingold!14] (e) {\textbf{\tr{3D model}{Modelo 3D}}\\\tr{source ID on every cord}{ID fuente en cada cordón}};
+      \node[stage] (a) {\textbf{\tr{Open Quipu}{Open Quipu}}\\\tr{Medium \& Large}{Medium y Large}};
+      \node[stage, right=of a] (b) {\textbf{\tr{Explainable L1}{Nivel 1 explicable}}\\\RLevelOneExportGroups{} \tr{groups}{grupos}};
+      \node[stage, right=of b] (c) {\textbf{\tr{3D Scene}{Escena 3D}}\\\RCorpusRecordsReconstructed{} \tr{rebuilt, 0 fail}{reconstruidos, 0 fallas}};
+      \node[stage, right=of c] (d) {\textbf{\tr{glTF + API}{glTF + API}}\\\texttt{serve\_3d.py} + \texttt{Docker}};
+      \node[stage, right=of d, fill=coingold!14] (e) {\textbf{\tr{React 3D UI}{Visor React 3D}}\\\tr{AWS Amplify ready}{Listo en AWS Amplify}};
       \draw[flow] (a) -- (b); \draw[flow] (b) -- (c); \draw[flow] (c) -- (d); \draw[flow] (d) -- (e);
     \end{tikzpicture}
   \end{center}
-  \vspace{-.7em}
+  \vspace{-.6em}
   \begin{columns}[T]
     \begin{column}{.62\textwidth}
       \begin{itemize}
-        \item \tr{\textbf{Two open libraries}, Python standard library only: \texttt{reconstruction} (database to scene) and \texttt{quipu\_renderer} (scene to SVG, print, glTF, 3D viewer).}
-                 {\textbf{Dos librerías abiertas}, solo Python estándar: \texttt{reconstruction} (base de datos a escena) y \texttt{quipu\_renderer} (escena a SVG, impresión, glTF, visor 3D).}
-        \item \tr{All \RCorpusRecordsReconstructed{} quipus, \RReconstructionRecordsFailed{} failures, \RReconstructionPythonTests{} tests; each knot keeps its source ID.}
-                 {Los \RCorpusRecordsReconstructed{} quipus, \RReconstructionRecordsFailed{} fallas, \RReconstructionPythonTests{} pruebas; cada nudo conserva su ID de origen.}
-        \item \tr{\textbf{Both approaches meet here}, in one viewer.}{\textbf{Aquí se juntan los dos enfoques}, en un solo visor.}
+        \item \tr{\textbf{Same explainable variables in 3D:} \texttt{analysis/quipu/front\_export.py} compares \RLevelOneExportGroups{} groups (\RLevelOneComparisonsGroups{} pairs) on order $\pm 25\,\%$, pairs, roundness, scale and relative color $\to$ \RLevelOneExportNeighbors{} neighbours each.}
+                 {\textbf{Mismas variables en 3D:} \texttt{analysis/quipu/front\_export.py} compara \RLevelOneExportGroups{} grupos (\RLevelOneComparisonsGroups{} pares) en orden $\pm 25\,\%$, pares, redondez, escala y color relativo $\to$ \RLevelOneExportNeighbors{} vecinos.}
+        \item \tr{\textbf{Two stdlib libraries} (\texttt{reconstruction}, \texttt{quipu\_renderer}): all \RCorpusRecordsReconstructed{} records, \RReconstructionRecordsFailed{} failures, every knot keeps its source ID.}
+                 {\textbf{Dos librerías stdlib} (\texttt{reconstruction}, \texttt{quipu\_renderer}): los \RCorpusRecordsReconstructed{} registros, \RReconstructionRecordsFailed{} fallas, cada nudo conserva su ID.}
+        \item \tr{\textbf{Ready to deploy:} \texttt{amplify.yml} + \texttt{Dockerfile} (\texttt{/healthz}) + \RLevelOneTests{} Level~1, \RReconstructionPythonTests{} 3D and \RReconstructionReactTests{} React tests passing.}
+                 {\textbf{Listo para desplegar:} \texttt{amplify.yml} + \texttt{Dockerfile} (\texttt{/healthz}) + \RLevelOneTests{} tests Nivel 1, \RReconstructionPythonTests{} de 3D y \RReconstructionReactTests{} de React.}
       \end{itemize}
-      \vspace{.1em}
-      \tikz\node[draw=ink, sketch, inner sep=4pt, font=\ttfamily\scriptsize]{Quipu("QU0124\_KH0127.json").save("kh0127.html")};
     \end{column}
     \begin{column}{.35\textwidth}
       \centering
       \corpusfigure{width=\linewidth, height=2.9cm, keepaspectratio}{top-candidate-illustrated.png}\par
-      {\scriptsize\color{inkmuted}KH0127 \#82--107 \textperiodcentered{} \tr{live demo: React 3D viewer}{demo en vivo: visor 3D en React}}
+      {\scriptsize\color{inkmuted}\RLevelOneTopQuipu\,/\,\RLevelOneTopOkr{} \#\RLevelOneTopFirst--\RLevelOneTopLast{} \textperiodcentered{} \tr{React 3D viewer}{visor 3D React}}
     \end{column}
   \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------- 8. Controls
-\setage{4}
-\begin{frame}{\cut\tr{Does the method see real patterns?}{¿El método ve patrones reales?}}
+% ---------------------------------------------------------------- 9. Conclusions
+\begin{frame}{\tr{Conclusions and scientific honesty}{Conclusiones y honestidad científica}}
   \begin{itemize}
-    \item \tr{\textbf{Positive control, Incahuasi:} the \RControlsIncahuasiPairs{} published matching pairs rank first, $p=\RControlsIncahuasiP$ each.}
-             {\textbf{Control positivo, Incahuasi:} los \RControlsIncahuasiPairs{} pares publicados quedan primeros, $p=\RControlsIncahuasiP$ cada uno.}
-    \item \tr{\textbf{Color marks groups:} same-color neighbours are \RTestsColorWithinPct\,\% inside groups vs.\ \RTestsColorAcrossPct\,\% across them ($p=\RTestsColorGapP$).}
-             {\textbf{El color marca grupos:} vecinos del mismo color son \RTestsColorWithinPct\,\% dentro de grupos vs.\ \RTestsColorAcrossPct\,\% entre grupos ($p=\RTestsColorGapP$).}
-    \item \tr{\textbf{Santa:} \RControlsSantaPeakSeries{} of \RControlsSantaSeries{} color-delimited series peak at the 4th cord.}
-             {\textbf{Santa:} \RControlsSantaPeakSeries{} de \RControlsSantaSeries{} series delimitadas por color tienen su pico en el 4.\textsuperscript{o} cordón.}
-        \item \tr{\textbf{Group by group:} of Hu\'anuco's shapes only two equal cords is common; quipus repeating two shapes are at chance (\RSpecificityMultiTwoObserved{} vs.\ \RSpecificityMultiTwoNullMean).}
-             {\textbf{Grupo por grupo:} de las formas de Hu\'anuco solo dos cordones iguales es común; los quipus que repiten dos formas están al azar (\RSpecificityMultiTwoObserved{} vs.\ \RSpecificityMultiTwoNullMean).}
+    \item \tr{\textbf{No full copy of Hu\'anuco exists} in Open Quipu (max \RLevelOneScoreMax{} of 1): compatibility is \textbf{partial and by stretches}.}
+             {\textbf{No existe una copia completa de Hu\'anuco} en Open Quipu (máximo \RLevelOneScoreMax{} de 1): la compatibilidad es \textbf{parcial y por tramos}.}
+    \item \tr{\textbf{Transparent lead candidate:} \RLevelOneTopQuipu\,/\,\RLevelOneTopOkr{} (Ica) aligns \RLevelOneTopWithin/\RLevelOneTopAligned{} cords within $\pm\RLevelOneAlignTolerancePct\,\%$ in order (\RLevelOneTopBlocksFirst--\RLevelOneTopBlocksLast), with every variable's evidence inspectable.}
+             {\textbf{Candidato líder transparente:} \RLevelOneTopQuipu\,/\,\RLevelOneTopOkr{} (Ica) alinea \RLevelOneTopWithin/\RLevelOneTopAligned{} cuerdas a $\pm\RLevelOneAlignTolerancePct\,\%$ en orden (\RLevelOneTopBlocksFirst--\RLevelOneTopBlocksLast), con evidencia auditable por variable.}
+    \item \tr{\textbf{Validated tool, clear next step:} order sensitivity verified (V7), \RLevelOneKnownPairsDetected/\RLevelOneKnownPairs{} known pairs recovered (V4); next step is a 1,000-permutation null across all \RLevelOneEvaluable{} records to remove block size bias.}
+             {\textbf{Herramienta validada, siguiente paso claro:} sensibilidad al orden probada (V7), \RLevelOneKnownPairsDetected/\RLevelOneKnownPairs{} pares reales detectados (V4); siguiente paso: nulo de 1,000 permutaciones sobre los \RLevelOneEvaluable{} quipus para eliminar el sesgo de tamaño.}
+    \item \tr{\textbf{Open science:} MIT license, \texttt{CITATION.cff}, full reproduction pipeline and AWS Amplify-ready 3D viewer.}
+             {\textbf{Ciencia abierta:} licencia MIT, \texttt{CITATION.cff}, pipeline reproducible y visor 3D listo para AWS Amplify.}
   \end{itemize}
-\end{frame}
-
-% ---------------------------------------------------------------- 9. Answer
-\begin{frame}{\tr{Our answer to question 2}{Nuestra respuesta a la pregunta 2}}
-  \begin{itemize}
-    \item \tr{\textbf{Five provisional candidates}, led by \textbf{QU0124\,/\,KH0127}, the only one that beats its own shuffles.}
-             {\textbf{Cinco candidatos provisionales}, encabezados por \textbf{QU0124\,/\,KH0127}, el único que supera a sus barajas.}
-    \item \tr{Balance between neighbouring groups is \textbf{real and nested}, but centered on 50/50: \textbf{not specific} to Hu\'anuco.}
-             {El equilibrio entre grupos vecinos es \textbf{real y anidado}, pero centrado en 50/50: \textbf{no específico} de Hu\'anuco.}
-    \item \tr{The complete 2,000\,/\,1,880 shape is \textbf{absent} from the corpus: we report it, we do not force it.}
-             {La forma completa 2,000\,/\,1,880 está \textbf{ausente} del corpus: la reportamos, no la forzamos.}
-        \item \tr{Paired accounts, comparable categories or a recording habit? Next: families of similar groups, and colonial records to read beside the cords.}
-             {¿Cuentas pareadas, categorías comparables o un hábito de registro? Siguiente: familias de grupos parecidos y registros coloniales para leer junto a los cordones.}
-  \end{itemize}
-  \vspace{.6em}
+  \vspace{.5em}
   \begin{center}
     \tikz\node[draw=ink, sketch, inner sep=7pt]{\large\tr{A compatible structure is evidence, not a translation.}
                                                      {Una estructura compatible es evidencia, no una traducción.}};
@@ -266,14 +263,13 @@
     \end{column}
     \begin{column}{.66\textwidth}
       \begin{tabular}{@{}l@{}}
-        \textbf{Renzo Josimar Felix Aponte}\\[-.1em] {\footnotesize\color{inkmuted}\tr{evidence viewer, React front}{visor de evidencia, front en React} \textperiodcentered{} github.com/RenzoFelixAponte} \\[.45em]
-        \textbf{Christian M. R. Frisancho Mayorga}\\[-.1em] {\footnotesize\color{inkmuted}\tr{windows against chance, 3D catalog}{ventanas contra el azar, catálogo 3D} \textperiodcentered{} github.com/ChristianFrisancho} \\[.45em]
-        \textbf{Gabriel Eduardo Romero Diez}\\[-.1em] {\footnotesize\color{inkmuted}\tr{reconstruction and \texttt{quipu\_renderer} libraries, 3D models and viewer,}{librerías de reconstrucción y \texttt{quipu\_renderer}, modelos y visor 3D,}}\\[-.1em]
-        {\footnotesize\color{inkmuted}\tr{specificity study, integration, paper}{estudio de especificidad, integración, paper} \textperiodcentered{} github.com/gabrielromerod} \\[.45em]
-        \textbf{Juan Aquino Espinoza}\\[-.1em] {\footnotesize\color{inkmuted}\tr{which groups look alike}{qué grupos se parecen} \textperiodcentered{} github.com/Lavacacharles} \\[.45em]
+        \textbf{Juan Aquino Espinoza}\\[-.1em] {\footnotesize\color{inkmuted}\tr{explainable Level 1 algorithm (\texttt{analysis/quipu/}), 15 variables, group export}{algoritmo explicable Nivel 1 (\texttt{analysis/quipu/}), 15 variables, export de grupos} \textperiodcentered{} github.com/Lavacacharles} \\[.45em]
+        \textbf{Gabriel Eduardo Romero Diez}\\[-.1em] {\footnotesize\color{inkmuted}\tr{\texttt{reconstruction} \& \texttt{quipu\_renderer} libraries, 3D engine, integration, paper}{librerías \texttt{reconstruction} y \texttt{quipu\_renderer}, motor 3D, integración, paper} \textperiodcentered{} github.com/gabrielromerod} \\[.45em]
+        \textbf{Renzo Josimar Felix Aponte}\\[-.1em] {\footnotesize\color{inkmuted}\tr{React 3D viewer and evidence interface}{visor 3D en React e interfaz de evidencia} \textperiodcentered{} github.com/RenzoFelixAponte} \\[.45em]
+        \textbf{Christian M. R. Frisancho Mayorga}\\[-.1em] {\footnotesize\color{inkmuted}\tr{3D catalog integration, AWS Amplify deploy setup, archived studies}{integración catálogo 3D, despliegue AWS Amplify, estudios archivados} \textperiodcentered{} github.com/ChristianFrisancho} \\[.45em]
       \end{tabular}
       \par\vspace{.3em}
-      {\small \tr{Public code (MIT), corpus use, AI-use declaration:}{Código público (MIT), uso del corpus, declaración de IA:}\\
+      {\small \tr{MIT License \textperiodcentered{} \texttt{CITATION.cff} \textperiodcentered{} Open code \& AI-use declaration:}{Licencia MIT \textperiodcentered{} \texttt{CITATION.cff} \textperiodcentered{} Código abierto y declaración de IA:}\\
        \texttt{github.com/gabrielromerod/hackaton-quipu-2026}}
     \end{column}
   \end{columns}

@@ -28,6 +28,7 @@ API = re.compile(r"/api/(QU\d+)_([A-Z]+\d+)\.json\Z")
 PREVIEW = re.compile(r"/(QU\d+)_([A-Z]+\d+)_G(\d+)\.(svg|glb)\Z")
 REFERENCE = re.compile(r"/huanuco-(all|[1-7])\.glb\Z")
 MESH_QUALITY = "low" if os.environ.get("QUIPU_COMPACT_MESHES") == "1" else "medium"
+CORS_ORIGIN = os.environ.get("QUIPU_CORS_ORIGIN", "").strip()
 
 
 def list_catalog():
@@ -102,8 +103,33 @@ def handler_for(catalog):
         return Quipu(scene, quality=quality).glb()
 
     class ViewerHandler(BaseHTTPRequestHandler):
+        def do_HEAD(self):
+            if urlsplit(self.path).path == "/healthz":
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Cache-Control", "no-cache")
+                if CORS_ORIGIN:
+                    self.send_header("Access-Control-Allow-Origin", CORS_ORIGIN)
+                self.end_headers()
+                return
+            self.send_error(405, "HEAD is only supported on /healthz")
+
+        def do_OPTIONS(self):
+            if CORS_ORIGIN:
+                self.send_response(204)
+                self.send_header("Access-Control-Allow-Origin", CORS_ORIGIN)
+                self.send_header("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS")
+                self.send_header("Access-Control-Allow-Headers", "Content-Type")
+                self.end_headers()
+                return
+            self.send_error(405, "OPTIONS not enabled")
+
         def do_GET(self):
             path = urlsplit(self.path).path
+            if path == "/healthz":
+                body = json.dumps({"status": "ok", "records": len(catalog)}).encode("utf-8")
+                self.send_document(body, "application/json; charset=utf-8", "no-cache")
+                return
             name = path.removeprefix("/vendor/")
             if path.startswith("/vendor/") and name in THREE_ASSETS and (VENDOR / name).is_file():
                 self.send_document((VENDOR / name).read_bytes(), "text/javascript; charset=utf-8", "private, max-age=3600")
@@ -178,6 +204,8 @@ def handler_for(catalog):
             self.send_header("Content-Type", mime)
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", cache)
+            if CORS_ORIGIN:
+                self.send_header("Access-Control-Allow-Origin", CORS_ORIGIN)
             self.end_headers()
             try:
                 self.wfile.write(data)
@@ -189,11 +217,12 @@ def handler_for(catalog):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8766)
     parser.add_argument("--open", action="store_true", help="open the local viewer in the default browser")
     args = parser.parse_args()
     catalog = list_catalog()
-    with ThreadingHTTPServer(("127.0.0.1", args.port), handler_for(catalog)) as server:
+    with ThreadingHTTPServer((args.host, args.port), handler_for(catalog)) as server:
         url = f"http://localhost:{server.server_port}/"
         print(f"3D catalog ({len(catalog)} records): {url}", flush=True)
         if args.open:

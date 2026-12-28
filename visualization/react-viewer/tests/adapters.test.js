@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createQuipuApi } from "../src/adapters/http/quipuApi.js";
+import { resolveAssetUrl } from "../src/adapters/http/apiBase.js";
 import { createThemeStore } from "../src/adapters/storage/themeStore.js";
 
 const respond =
@@ -18,6 +19,20 @@ test("QuipuApi asks the right addresses and returns the parsed JSON", async () =
   assert.deepEqual(await api.catalog(), { url: "/api/catalog.json" });
   assert.deepEqual(await api.huanuco(), { url: "/api/huanuco.json" });
   assert.equal(asked.length, 3);
+});
+
+test("resolveAssetUrl and QuipuApi support an explicit backend origin", async () => {
+  const api = createQuipuApi(async (url) => ({ ok: true, json: async () => ({ url }) }), "https://api.example.com");
+  assert.deepEqual(await api.catalog(), { url: "https://api.example.com/api/catalog.json" });
+  assert.equal(
+    resolveAssetUrl("QU0150_KH0154.glb", "https://api.example.com"),
+    "https://api.example.com/QU0150_KH0154.glb",
+  );
+  assert.equal(resolveAssetUrl("/huanuco-all.glb", ""), "/huanuco-all.glb");
+  assert.equal(
+    resolveAssetUrl("https://cdn.example.com/a.glb", "https://api.example.com"),
+    "https://cdn.example.com/a.glb",
+  );
 });
 
 test("QuipuApi rejects with the reason instead of returning something half-formed", async () => {

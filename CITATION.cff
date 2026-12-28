@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+title: "Patterns in the Knots: Explainable Huánuco Similarity and Procedural 3D Reconstruction for Archaeological Quipus"
+message: "If you use this software, analysis pipeline, or 3D quipu viewer in your research, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Aquino Espinoza"
+    given-names: "Juan"
+    alias: "Lavacacharles"
+  - family-names: "Romero Diez"
+    given-names: "Gabriel Eduardo"
+    alias: "gabrielromerod"
+  - family-names: "Felix Aponte"
+    given-names: "Renzo Josimar"
+    alias: "RenzoFelixAponte"
+  - family-names: "Frisancho Mayorga"
+    given-names: "Christian Maxim Ricardo"
+    alias: "ChristianFrisancho"
+repository-code: "https://github.com/gabrielromerod/hackaton-quipu-2026"
+url: "https://github.com/gabrielromerod/hackaton-quipu-2026"
+license: MIT
+version: "2.0.0"
+date-released: "2026-12-28"
+keywords:
+  - quipu
+  - khipu
+  - Huánuco 1549
+  - Open Quipu
+  - Open Khipu Repository
+  - explainable similarity
+  - procedural 3D reconstruction
+  - Andean archaeology
+  - Global Quipu Hackathon 2026
+abstract: >-
+  Open-source explainable similarity analysis and procedural 2D/3D reconstruction
+  pipeline for the Open Quipu corpus (derived from Open Khipu Repository v2.1.0),
+  comparing 500 evaluable archaeological quipu records against the 1549 Huánuco
+  ethnohistorical labor-service account (QU1001) across 15 interpretable variables
+  with cord-level evidence, group-to-group similarity across 5,086 catalog groups
+  (1,864,008 comparisons), and an interactive React + Three.js 3D viewer ready for
+  AWS Amplify and container deployment.
+references:
+  - type: data
+    title: "The Open Khipu Repository (OKR) v2.1.0"
+    authors:
+      - name: "OKR Team"
+    year: 2025
+    doi: "10.5281/zenodo.18025748"

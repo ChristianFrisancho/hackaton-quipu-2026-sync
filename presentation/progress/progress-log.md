@@ -2,7 +2,7 @@
 
 Generated from Git history by [`build_progress.py`](build_progress.py); do not edit by hand. Regenerate after `git fetch origin` with `python3 presentation/progress/build_progress.py`.
 
-Snapshot: 2026-11-29 02:57 America/Lima. All times are America/Lima (UTC-5). Branches read: `evidence-viewer`, `front_avance_huanuco`, `main`, `presentation`, `quipu-evidence-handoff`, `quipu-renderer`, `react-viewer`, `scientific-standards`. 21 commits (merges excluded from counts), 2026-11-27 to 2026-11-29. The first commit (Fri 27 22:36) is 4.1 h after the kickoff (Fri 27 18:30); 0 commits predate it.
+Snapshot: 2026-12-28 17:43 America/Lima. All times are America/Lima (UTC-5). Branches read: `charles_analysis`, `deliverables-rules`, `evidence-viewer`, `front_avance_huanuco`, `main`, `paper-similarity-wording`, `presentation`, `quipu-evidence-handoff`, `quipu-renderer`, `react-refactor-merge`, `react-viewer`, `scientific-standards`. 33 commits (merges excluded from counts), 2026-11-27 to 2026-12-28. The first commit (Fri 27 22:36) is 4.1 h after the kickoff (Fri 27 18:30); 0 commits predate it.
 
 Author names are shown as recorded by Git. Commits recorded under a shared name such as `team` are not attributed to a person here. Commit counts measure activity in the repository, not each member's contribution: research, design, mentoring checkpoints and the pitch are not commits.
 
@@ -10,8 +10,7 @@ Author names are shown as recorded by Git. Commits recorded under a shared name 
 
 | Branch | State | Commits | Authors | First | Last |
 | --- | --- | --- | --- | --- | --- |
-| `main` | merged into `main` | 20 | Gabriel Romero (10), Christian Frisancho (7), Josimar Felix Aponte (2), team (1) | 11-27 22:36 | 11-29 02:54 |
-| `react-viewer` | not merged | 1 | Josimar Felix Aponte (1) | 11-29 02:45 | 11-29 02:45 |
+| `main` | merged into `main` | 33 | Gabriel Romero (13), Christian Frisancho (10), Josimar Felix Aponte (7), Lavacacharles (2), team (1) | 11-27 22:36 | 12-28 17:27 |
 
 ## Timeline
 
@@ -57,6 +56,29 @@ Author names are shown as recorded by Git. Commits recorded under a shared name 
 | 01:55 | `c44720e` | Gabriel Romero | `main` | Merge remote-tracking branch 'origin/react-viewer' into scientific-standards | merge |  |
 | 02:26 | `37527a2` | Josimar Felix Aponte | `main` | add | 22 | +7151 / -7 |
 | 02:36 | `da86936` | Gabriel Romero | `main` | Merge remote-tracking branch 'origin/react-viewer' into scientific-standards | merge |  |
-| 02:45 | `f45eb0d` | Josimar Felix Aponte | `react-viewer` | add | 97 | +6352 / -5170 |
+| 02:45 | `f45eb0d` | Josimar Felix Aponte | `main` | add | 97 | +6352 / -5170 |
 | 02:54 | `32c61de` | Gabriel Romero | `main` | Unify analysis, viewers and deliverables; add specificity study | 56 | +4939 / -1653 |
 | 02:54 | `934044e` | Gabriel Romero | `main` | Merge pull request #4 from gabrielromerod/scientific-standards | merge |  |
+| 02:56 | `faa1593` | Gabriel Romero | `main` | Merge remote-tracking branch 'origin/react-viewer' into react-refactor-merge | merge |  |
+| 02:57 | `b43c930` | Gabriel Romero | `main` | Format the refactored React viewer and link the deliverables release | 56 | +449 / -148 |
+| 02:57 | `ab05583` | Gabriel Romero | `main` | Merge pull request #5 from gabrielromerod/react-refactor-merge | merge |  |
+| 03:05 | `69c31eb` | Josimar Felix Aponte | `main` | add | 23 | +495 / -393 |
+| 03:06 | `80787c2` | Gabriel Romero | `main` | Align paper and pitch with the event rules; present the two libraries | 5 | +93 / -43 |
+| 03:06 | `2cb9d7b` | Gabriel Romero | `main` | Merge pull request #6 from gabrielromerod/deliverables-rules | merge |  |
+| 03:12 | `6149df9` | Josimar Felix Aponte | `main` | add | 6 | +32 / -11 |
+| 07:52 | `024f43e` | Christian Frisancho | `main` | Prepare React demo for Render and finalize submission materials | 17 | +391 / -121 |
+| 08:03 | `7a43f5e` | Christian Frisancho | `main` | Reduce render memory and mesh transfer on hosted demo | 5 | +43 / -18 |
+| 08:09 | `e32614a` | Christian Frisancho | `main` | Restore the 3D drawing timeline in production builds | 3 | +18 / -2 |
+| 08:43 | `080c97b` | Josimar Felix Aponte | `main` | add | 8 | +534 / -0 |
+| 08:45 | `66d3c2d` | Josimar Felix Aponte | `main` | add | 2 | +30 / -1 |
+| 08:48 | `6c4dec4` | Josimar Felix Aponte | `main` | Merge react-viewer into main | merge |  |
+| 08:52 | `8a30322` | Lavacacharles | `main` | Replace combined neighbors with explainable Huánuco-standard similarity | 1 | +0 / -0 |
+| 08:56 | `e33bce5` | Juan Leibniz | `main` | Merge pull request #7 from gabrielromerod/charles_analysis | merge |  |
+| 16:06 | `b138c34` | Gabriel Romero | `main` | Correct the paper's description of the group-similarity export | 5 | +35 / -15 |
+| 16:30 | `2f4a429` | Gabriel Romero | `main` | Merge pull request #8 from gabrielromerod/paper-similarity-wording | merge |  |
+
+### Monday 28 December 2026
+
+| Time | Commit | Author | Branch | Change | Files | +/- |
+| --- | --- | --- | --- | --- | --- | --- |
+| 17:27 | `3ce1f33` | Lavacacharles | `main` | statistical analysis upload | 29 | +4147 / -13 |

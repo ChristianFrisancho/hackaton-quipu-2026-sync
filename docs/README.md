@@ -1,19 +1,21 @@
 # Documentation
 
-Last updated: 2026-11-29.
+Last updated: 2026-12-28.
 
 ## Current project guidance
 
 - [Working instructions](../AGENTS.md)
 - [Analysis workspace](../analysis/README.md)
+- [Level 1 explainable similarity to the Huánuco model (primary analysis)](../analysis/quipu/README.md), with [session 1](level-one/s1-reporte.md), [session 2](level-one/s2-reporte.md) and [data dictionary](level-one/diccionario-de-datos.md) in Spanish
+- [AWS Amplify & container deployment guide](deploy-aws-amplify.md)
 - [Visualization workspace](../visualization/README.md)
 - [Dataset layout and provenance](../dataset/README.md)
 - [Analysis-to-visualization contract](data-contract.md)
 - [Front-end and back-end contract (proposal) and API exporter](front-back-contract.md)
 - [Spanish, dependency-free evidence viewer decision](decisions/2026-11-28-spanish-evidence-viewer.md)
-- [Visual search findings and demo script](visual-search-findings.md)
+- [Archived legacy Approach 1 scripts](../archive/legacy-approach-1/README.md)
+- [Visual search findings and demo script (archived approach)](visual-search-findings.md)
 - [Level 1 project brief and pitch](level-one-demo.md)
-- [Level 1 explainable similarity to the Huánuco model](../analysis/quipu/README.md), with [session 1](level-one/s1-reporte.md), [session 2](level-one/s2-reporte.md) and [data dictionary](level-one/diccionario-de-datos.md) in Spanish
 - [Incahuasi sequence validation](incahuasi-sequence-validation.md)
 - [Documentary research and Santa cord patterns](documentary-research.md)
 - [Editorial evidence and archival leads for Textos Andinos III](textos-andinos-iii-editorial.md)

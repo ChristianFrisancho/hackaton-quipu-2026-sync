@@ -1,19 +1,32 @@
-\subsection{Approach 2: which groups look alike}
+\subsection{Group-to-group explainable similarity in the 3D viewer}
 \label{sec:approach2}
 
-The React viewer lets a reader select an existing Large-edition catalog group and compare it with groups in other
-quipus. It reads a precomputed export, \texttt{group-patterns.json}, which describes ordered proportions, knot
-notation and cord construction, subsidiary branches, relative color repetition, and numerical scale. Its overall
-ordering is a weighted mean of five distances: the order of the cords' shares (equal within $\pm25\,\%$), the pattern
-of equal neighbouring cords, round values (multiples of 10, 20, 40 and 100), scale, and relative color, with weights
-1, 1, 1, 0.5 and 0.25. It describes relative color as repetition within a group
-and provides a separate view for local hues.
+The same explainable descriptors power the interactive 3D viewer's default \emph{Overall} neighbour list, applied
+group-to-group across catalog groups rather than record-to-model. Generated reproducibly by
+\texttt{analysis/quipu/front\_export.py} (and verified by the \RLevelOneTests{} unit tests in
+\texttt{analysis/quipu/tests/}), the export replaces \texttt{combined\_neighbors} in
+\texttt{dataset/processed/group-patterns.json} under method \texttt{quipu-nivel1-s2-explicable-v1}.
 
-In the live demo, a reader opens QU0124\,/\,KH0127, picks a catalog group and inspects a suggested match in 3D.
-The comparison exposes recorded values and physical features so the reader can check which features agree.
-The Huánuco page also shows the reference group, its suggested neighbour, and their ordered values.
+Across \RLevelOneExportGroups{} eligible catalog groups (out of \RLevelOneExportGroupsTotal{} groups with at least two
+pendants and no recorded issues), the exporter executes \RLevelOneComparisonsGroups{} group-to-group comparisons and
+stores the \RLevelOneExportNeighbors{} closest neighbours per group. Eligible neighbours must share the exact cord
+count, belong to a different physical object, and obey strict numeric gating (a complete group matches only complete
+groups). The overall distance in $[0, 1]$ (displayed in React as $1 - d$) is a weighted mean of five explainable
+components (total weight \RLevelOneExportTotalWeight):
+\begin{itemize}
+  \item \textbf{Tolerant order} (weight \RLevelOneExportWeightOrder): per-position log-ratio of shares, full similarity
+    within $\pm\RLevelOneAlignTolerancePct\,\%$ (T9), decaying linearly to 0 at $\times 5$; missing cords score 0.
+  \item \textbf{Equal-neighbour pattern} (weight \RLevelOneExportWeightPairs): Hamming distance of adjacent equal-value
+    indicators.
+  \item \textbf{Roundness} (weight \RLevelOneExportWeightRound): L1 difference over multiples of 10, 20, 40, and 100.
+  \item \textbf{Scale} (weight \RLevelOneExportWeightScale): $|\Delta\log_{10}(\text{median})|/2$, clipped to $[0, 1]$.
+  \item \textbf{Relative color} (weight \RLevelOneExportWeightColor): Hamming distance of first-appearance recoded color
+    tokens, never absolute color labels.
+\end{itemize}
 
-The export names \texttt{src/quipu/front\_export.py} as its generator. That source and its tests are not in the
-repository, so the combined ranking and family counts remain unverified here. The paper's candidate ranking
-comes from Approach~1. Section~\ref{sec:specificity} independently tests ordered shapes from the Huánuco
-reference. Those tests establish the baseline for interpreting that feature in a visual match.
+Each exported neighbour carries its five component distances, L2 share distance, total ratio, and the parent record's
+Level~1 Huánuco score and rank (\texttt{huanuco\_score}, \texttt{huanuco\_rank}), so any suggested visual match can be
+inspected and audited directly on the 3D knots. In the live viewer (run locally or deployed via AWS Amplify Hosting +
+containerized 3D API), a reader can open \RLevelOneTopQuipu\,/\,\RLevelOneTopOkr{} (the leading Level~1 match), select
+any catalog group, and compare its ordered values and physical knots side by side against its top explainable
+neighbours or against the Huánuco reference page.

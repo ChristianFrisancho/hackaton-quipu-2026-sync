@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { resolveAssetUrl } from "../../adapters/http/apiBase.js";
 import { groupsFromCords } from "../../domain/selection.js";
 import { useServices } from "../services.jsx";
 
@@ -36,7 +37,7 @@ export default function Preview({
     let current = true;
     setStatus("Loading…");
     scene
-      .load(url.startsWith("/") ? url : `/${url}`, [], { still: true, bare: true })
+      .load(resolveAssetUrl(url), [], { still: true, bare: true })
       .then((loaded) => {
         if (!current) return;
         setWorld(loaded);

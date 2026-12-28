@@ -21,6 +21,12 @@
 \definecolor{inkmuted}{HTML}{6E6E6E}
 \definecolor{inkfaint}{HTML}{D9D6D0}
 \definecolor{coingold}{HTML}{B5872F}
+% Level 1 contribution families (build.py, LEVEL1_FAMILIES), from the brand colors only.
+\colorlet{lonesequence}{ink!80}
+\colorlet{loneblocks}{coingold}
+\colorlet{loneround}{coingold!45}
+\colorlet{lonesize}{inkmuted!45}
+\colorlet{lonecolor}{terracotta!75}
 
 % Short blackletter label, as the brand uses UnifrakturMaguntia.
 \newcommand{\chronicle}[1]{{\frakfamily #1}}
@@ -66,3 +72,13 @@
 % Bilingual text for the pitch: \tr{English}{Spanish}. Each pitch file sets the language.
 \newif\ifspanish
 \newcommand{\tr}[2]{\ifspanish#2\else#1\fi}
+
+% Legend for \RLevelOneContribBars: one swatch per contribution family.
+\newcommand{\levelonelegend}{%
+  {\scriptsize
+  \foreach \c/\l in {lonesequence/{\tr{order of values}{orden de los valores}},
+                     loneblocks/{\tr{the 12 services}{los 12 servicios}},
+                     loneround/{\tr{round numbers}{números redondos}},
+                     lonesize/{\tr{size and total}{tamaño y total}},
+                     lonecolor/{\tr{color}{color}}} {%
+    \mbox{\tikz[baseline=-.6ex]\fill[\c] (0,-.09) rectangle (.3,.09);\,\l}\quad}}}

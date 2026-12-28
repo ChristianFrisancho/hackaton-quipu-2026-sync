@@ -34,20 +34,24 @@ With both servers running, set `CHROME_BIN` to the Chrome or Chromium executable
 with Node 24. The test checks KH0127 group selection, side-by-side 3D comparison, the transition to Huánuco with a group
 selected, and the Huánuco carousel.
 
+## Deploy on AWS Amplify
+
+The repository root includes [`amplify.yml`](../../amplify.yml) for **AWS Amplify Hosting** (which runs all 15 React tests, 8 timeline tests, and the Vite build automatically) plus [`Dockerfile`](../../Dockerfile) with `/healthz` and optional `QUIPU_CORS_ORIGIN` for the on-demand Python 3D backend (AWS App Runner or Render). You can connect frontend and backend via Amplify reverse-proxy rewrites (`200`) or by setting `VITE_API_BASE`. Full step-by-step guide: **[`docs/deploy-aws-amplify.md`](../../docs/deploy-aws-amplify.md)**.
+
 ## Deploy on Render
 
 The root [Dockerfile](../../Dockerfile) builds React with Node 22. Caddy serves the compiled app and proxies the viewer
 routes to the Python 3.12 server on loopback. The SQLite database and reports live outside the HTTP document root.
 The public API and models expose the individual records displayed by the viewer. Confirm organizer authorization
-before making that data public. See the [submission review](../../presentation/README.md#submission-review).
+before making that data public.
 
 In [Render](https://render.com/docs/docker#building-from-a-dockerfile), select **New → Web Service**, connect
 the GitHub repository, and choose the branch with the Dockerfile. Select **Docker**, leave the root directory blank,
 and set **Dockerfile Path** to `./Dockerfile`. Keep the default Docker command and set the health check path to
-`/api/catalog.json`. Caddy listens on Render's `PORT`.
+`/healthz`. Caddy listens on Render's `PORT`.
 
-After deployment, open `/#/QU0124_KH0127` and `/#/huanuco` on the assigned URL. Check that
-`/api/QU0124_KH0127.json` returns JSON and `/dataset/raw/open-quipu/large/quipus.sqlite` returns HTTP 404.
+After deployment, open `/#/QU0150_KH0154` (the #1 Level 1 candidate) and `/#/huanuco` on the assigned URL. Check that
+`/api/QU0150_KH0154.json` returns JSON and `/dataset/raw/open-quipu/large/quipus.sqlite` returns HTTP 404.
 
 ## Architecture
 
