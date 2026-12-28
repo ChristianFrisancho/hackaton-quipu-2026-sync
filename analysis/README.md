@@ -22,6 +22,10 @@ python3 analysis/huanuco_specificity.py     # 9,999 shuffles, seed 1552, about 9
 python3 -m unittest discover -s analysis -p "test_huanuco_specificity.py"
 ```
 
+## Level 1 similarity to the Huánuco model (`quipu/`)
+
+Scores each record against the model with 15 explainable variables and generates the `combined_neighbors` lists of `group-patterns.json`. It has its own dependencies and 27 tests. Setup, commands and limits: [quipu/README.md](quipu/README.md).
+
 ## Visual reconstruction (`reconstruction/`)
 
 Builds provenance-labeled `quipu-scene/0.2` JSON files from the Large edition. Rationale: [research note](../docs/research/2026-11-27-quipu-visual-reconstruction.md) and [decision](../docs/decisions/2026-11-27-procedural-quipu-reconstruction.md). The pipeline was audited against the source on 2026-11-28: [report](../docs/research/2026-11-28-quipu-pipeline-audit.md).

@@ -26,7 +26,8 @@ npm --prefix visualization/react-viewer test
 `QUIPU_BACKEND` overrides the server address. Routes: `#/<QU>_<KH>`, `#/<QU>_<KH>/group-<id>`, `#/huanuco`.
 Data: `GET /api/<QU>_<KH>.json` (the object the original page embeds as `QUIPU`), `GET /api/catalog.json`,
 `GET /api/huanuco.json`. Huánuco comparison and group matches use the committed
-`dataset/processed/group-patterns.json` export. Its generator is pending. Serve the full-corpus demo locally until
+`dataset/processed/group-patterns.json` export. Its combined neighbors come from
+`analysis/quipu/front_export.py`; the generator of its other metrics is pending. Serve the full-corpus demo locally until
 the organizers confirm public distribution. See the [submission review](../../presentation/README.md#submission-review).
 
 With both servers running, set `CHROME_BIN` to the Chrome or Chromium executable and run `npm --prefix visualization/react-viewer run test:browser`

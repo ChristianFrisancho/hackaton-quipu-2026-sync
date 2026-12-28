@@ -13,6 +13,7 @@ Last updated: 2026-11-29.
 - [Spanish, dependency-free evidence viewer decision](decisions/2026-11-28-spanish-evidence-viewer.md)
 - [Visual search findings and demo script](visual-search-findings.md)
 - [Level 1 project brief and pitch](level-one-demo.md)
+- [Level 1 explainable similarity to the Huánuco model](../analysis/quipu/README.md), with [session 1](level-one/s1-reporte.md), [session 2](level-one/s2-reporte.md) and [data dictionary](level-one/diccionario-de-datos.md) in Spanish
 - [Incahuasi sequence validation](incahuasi-sequence-validation.md)
 - [Documentary research and Santa cord patterns](documentary-research.md)
 - [Editorial evidence and archival leads for Textos Andinos III](textos-andinos-iii-editorial.md)

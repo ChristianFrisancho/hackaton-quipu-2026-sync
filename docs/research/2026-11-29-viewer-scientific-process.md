@@ -57,8 +57,10 @@ A drawing may only show what the source records, or say that it is showing somet
 - 337 knots are recorded past the end of their cord, 254 of them on broken or cut cords. They are drawn as recorded.
 - The Huánuco reference model is schematic: its values, colors, order and subsidiaries are the event's; its lengths and
   knot shapes are illustrative.
-- The similarity reports the catalog reads (`group-patterns.json`, `visual-search.json`) are precomputed. The first
-  cannot be regenerated until its generator is in the repository (the export names `src/quipu/front_export.py`).
+- The similarity reports the catalog reads (`group-patterns.json`, `visual-search.json`) are precomputed. Update,
+  2026-12-28: the combined neighbors of the first can now be regenerated with
+  [`analysis/quipu/front_export.py`](../../analysis/quipu/README.md) (the export names its former path,
+  `src/quipu/front_export.py`). The generator of its other metrics and families is still not in the repository.
 - The React port was merged on 2026-11-29. A later refactor of its sources (`f45eb0d`) was merged the same day. On the merged tree its 11 helper tests pass and the three API routes it reads (`/api/catalog.json`, `/api/<QU>_<KH>.json`, `/api/huanuco.json`) answer with HTTP 200. Its pages were not opened in a browser for this note, because that needs `npm install` in `visualization/react-viewer/`; its interaction checks are the manual ones its README lists.
 
 ## Reproduce
