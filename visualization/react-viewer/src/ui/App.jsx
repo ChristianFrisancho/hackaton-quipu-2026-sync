@@ -10,7 +10,9 @@ export default function App() {
   return (
     <>
       <ViewerPage route={route} dark={theme.dark} onToggleTheme={theme.toggle} />
-      {route.page === "huanuco" && <HuanucoPage dark={theme.dark} onToggleTheme={theme.toggle} />}
+      {route.page === "huanuco" && (
+        <HuanucoPage dark={theme.dark} onToggleTheme={theme.toggle} initialKey={route.huanucoKey} />
+      )}
     </>
   );
 }

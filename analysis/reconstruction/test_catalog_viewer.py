@@ -88,6 +88,16 @@ class CatalogViewerTest(unittest.TestCase):
         self.assertGreater(cords[1]["display_start"][2], 0)
         self.assertTrue(any(k["display"] for k in cords[1]["knots"]))
 
+    def test_level_one_huanuco_ranking_attached_to_catalog_and_viewer_data(self):
+        catalog = list_catalog()
+        by_href = {row["href"]: row for row in catalog}
+        top = by_href["QU0150_KH0154_3d.html"]
+        self.assertEqual(top["huanuco_rank"], 1)
+        self.assertGreater(top["huanuco_score"], 0.64)
+        data = Quipu(build_scene("QU0150", "KH0154")).viewer_data(catalog=catalog, model_url="QU0150_KH0154.glb")
+        self.assertEqual(data["huanuco_level_one"]["rank"], 1)
+        self.assertEqual(len(data["huanuco_level_one"]["s"]), 15)
+
 
 if __name__ == "__main__":
     unittest.main()

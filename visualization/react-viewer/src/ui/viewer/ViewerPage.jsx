@@ -103,7 +103,10 @@ export default function ViewerPage({ route, dark, onToggleTheme }) {
   const title = catalog.active
     ? `${catalog.active.quipu_id} / ${catalog.active.okr_id}${catalog.active.alias ? ` · ${catalog.active.alias}` : ""}`
     : key.replace("_", " / ");
-  const subtitle = `${data?.layout === "expanded" ? "Expanded layout · recorded cord order" : "Measured layout"} · ${world ? `${world.steps.length - 1} cords` : "…"}`;
+  const huanuco = data?.huanuco_level_one ?? null;
+  const rankTag =
+    huanuco?.rank != null ? ` · Huánuco #${huanuco.rank} (S_f ${Number(huanuco.S_f).toFixed(3)})` : "";
+  const subtitle = `${data?.layout === "expanded" ? "Expanded layout · recorded cord order" : "Measured layout"} · ${world ? `${world.steps.length - 1} cords` : "…"}${rankTag}`;
   const compareGroup = compare && groups.find((g) => g.number === selection.group);
 
   return (
@@ -120,6 +123,7 @@ export default function ViewerPage({ route, dark, onToggleTheme }) {
             subtitle={subtitle}
             catalog={catalog}
             activeKey={key}
+            huanuco={huanuco}
             dark={dark}
             onToggleTheme={onToggleTheme}
           />
@@ -152,6 +156,7 @@ export default function ViewerPage({ route, dark, onToggleTheme }) {
           world={world}
           groups={groups}
           selection={selection}
+          activeKey={key}
           onSelect={selectNode}
           metric={view.metric}
           setMetric={setters.setMetric}

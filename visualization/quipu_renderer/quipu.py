@@ -10,7 +10,7 @@ from html import escape
 from pathlib import Path
 
 from . import svg as _svg
-from .catalog import attach_similarity, catalog_groups, load_similarity, page_name
+from .catalog import attach_similarity, catalog_groups, huanuco_ranking_index, load_similarity, page_name
 from .gltf import to_glb
 from .web_assets import three_scripts
 from .model3d import LAYOUTS as LAYOUTS_3D, QUALITY
@@ -154,12 +154,28 @@ class Quipu:
         pages = {item["href"] for item in catalog or []}
         has_similarity = attach_similarity(self.scene, groups, load_similarity(REPO_ROOT / "dataset/processed"),
                                            pages, previews)
+        ranking_entry = huanuco_ranking_index(REPO_ROOT / "dataset/processed").get(
+            (record["quipu_id"], record["okr_id"])
+        )
+        huanuco_level_one = None
+        if ranking_entry:
+            huanuco_level_one = {
+                "rank": ranking_entry.get("rank"),
+                "S_f": ranking_entry.get("S_f"),
+                "n_missing": ranking_entry.get("n_missing"),
+                "gates": ranking_entry.get("gates"),
+                "suman": ranking_entry.get("suman"),
+                "restan": ranking_entry.get("restan"),
+                "s": ranking_entry.get("s"),
+                "contrib": ranking_entry.get("contrib"),
+            }
         return {
             "layout": layout,
             **({"model_url": model_url} if model_url else {"glb": base64.b64encode(self.glb(layout)).decode("ascii")}),
             "highlights": {"include_subsidiaries": include_subsidiaries, "sets": sets},
             "groups": groups,
             "has_similarity": has_similarity,
+            "huanuco_level_one": huanuco_level_one,
             "catalog": catalog or [],
             "active_page": active_page,
         }

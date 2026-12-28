@@ -19,7 +19,7 @@ from analysis.reconstruction.build_scene import build_scene  # noqa: E402
 from analysis.reconstruction.corpus import PROCESSED_DIR, connect  # noqa: E402
 from analysis.reconstruction.colors import load_palette, parse_expression  # noqa: E402
 from quipu_renderer import Quipu  # noqa: E402
-from quipu_renderer.catalog import page_name  # noqa: E402
+from quipu_renderer.catalog import huanuco_ranking, huanuco_ranking_index, page_name  # noqa: E402
 from quipu_renderer.huanuco import huanuco_data, reference_model, render_huanuco  # noqa: E402
 from quipu_renderer.preview import render_preview, render_preview_model  # noqa: E402
 from quipu_renderer.web_assets import THREE_ASSETS, VENDOR  # noqa: E402
@@ -32,16 +32,26 @@ CORS_ORIGIN = os.environ.get("QUIPU_CORS_ORIGIN", "").strip()
 
 
 def list_catalog():
+    ranking = huanuco_ranking_index(PROCESSED_DIR.parent)
     with closing(connect()) as con:
         counts = {(r[0], r[1]): r[2] for r in con.execute(
             "SELECT quipu_id, record_index, count(*) FROM cord GROUP BY quipu_id, record_index")}
-        return [
-            {"quipu_id": row["quipu_id"], "okr_id": okr, "alias": row["alias"], "provenance": row["provenance"],
-             "cord_count": counts[row["quipu_id"], index], "href": page_name(row["quipu_id"], okr)}
-            for row in con.execute("SELECT quipu_id, okr_ids, alias, provenance FROM quipu ORDER BY quipu_id")
-            for index, okr in enumerate(json.loads(row["okr_ids"] or "[]"), 1)
-            if (row["quipu_id"], index) in counts
-        ]
+        items = []
+        for row in con.execute("SELECT quipu_id, okr_ids, alias, provenance FROM quipu ORDER BY quipu_id"):
+            for index, okr in enumerate(json.loads(row["okr_ids"] or "[]"), 1):
+                if (row["quipu_id"], index) not in counts:
+                    continue
+                hit = ranking.get((row["quipu_id"], okr))
+                item = {
+                    "quipu_id": row["quipu_id"], "okr_id": okr, "alias": row["alias"],
+                    "provenance": row["provenance"], "cord_count": counts[row["quipu_id"], index],
+                    "href": page_name(row["quipu_id"], okr),
+                }
+                if hit is not None:
+                    item["huanuco_rank"] = hit.get("rank")
+                    item["huanuco_score"] = hit.get("S_f")
+                items.append(item)
+        return items
 
 
 @lru_cache(maxsize=1)
@@ -70,7 +80,9 @@ preview_model = lru_cache(maxsize=12)(lambda qu, kh, gid: render_preview_model(s
 def handler_for(catalog):
     routes = {"/" + item["href"]: item for item in catalog}
     models = {path.removesuffix("_3d.html") + ".glb": item for path, item in routes.items()}
-    entry = next((item for item in catalog if item["okr_id"] == "KH0457"), catalog[0])
+    entry = next((item for item in catalog if item["okr_id"] == "KH0154"),
+                 next((item for item in catalog if item["okr_id"] == "KH0457"), catalog[0]))
+    by_pair = {(item["quipu_id"], item["okr_id"]): item for item in catalog}
 
     @lru_cache(maxsize=1)
     def huanuco():
@@ -79,6 +91,25 @@ def handler_for(catalog):
     @lru_cache(maxsize=1)
     def huanuco_json():
         return huanuco_data(PROCESSED_DIR.parent, {item["href"] for item in catalog})
+
+    @lru_cache(maxsize=1)
+    def huanuco_ranking_json():
+        data = huanuco_ranking(PROCESSED_DIR.parent)
+        if not data:
+            raise FileNotFoundError("dataset/processed/level-one/front/huanuco-ranking.json is missing")
+        enriched = []
+        for rec in data.get("records", []):
+            quipu_id = rec["record_key"].split(":", 1)[0]
+            cat = by_pair.get((quipu_id, rec.get("okr_id")))
+            href = cat["href"] if cat else None
+            enriched.append({
+                **rec,
+                "quipu_id": quipu_id,
+                "key": href.removesuffix("_3d.html") if href else None,
+                "href": href,
+                "cord_count": cat["cord_count"] if cat else None,
+            })
+        return {**data, "records": enriched}
 
     @lru_cache(maxsize=8)
     def reference(group):
@@ -144,6 +175,15 @@ def handler_for(catalog):
                 except (ValueError, OSError, KeyError) as error:
                     self.log_error("Huanuco comparison: %s", error)
                     self.send_error(503, "The Huanuco comparison reports are unavailable or incompatible")
+                    return
+                self.send_document(body, "application/json; charset=utf-8", "no-cache")
+                return
+            if path == "/api/huanuco-ranking.json":
+                try:
+                    body = json.dumps(huanuco_ranking_json(), ensure_ascii=False).encode("utf-8")
+                except (ValueError, OSError, KeyError) as error:
+                    self.log_error("Huanuco Level 1 ranking: %s", error)
+                    self.send_error(503, "The Level 1 Huanuco ranking is unavailable")
                     return
                 self.send_document(body, "application/json; charset=utf-8", "no-cache")
                 return

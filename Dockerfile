@@ -18,7 +18,7 @@ COPY analysis/reconstruction/ ./analysis/reconstruction/
 COPY visualization/serve_3d.py ./visualization/
 COPY visualization/quipu_renderer/ ./visualization/quipu_renderer/
 COPY dataset/raw/open-quipu/large/quipus.sqlite ./dataset/raw/open-quipu/large/
-COPY dataset/processed/group-patterns.json dataset/processed/visual-search.json ./dataset/processed/
+COPY dataset/processed/group-patterns.json dataset/processed/visual-search.json dataset/processed/huanuco-ranking.json ./dataset/processed/
 
 EXPOSE 10000
 ENV QUIPU_COMPACT_MESHES=1

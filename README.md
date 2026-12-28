@@ -8,14 +8,14 @@
 Cusco, Peru & online
 
 [![Event](https://img.shields.io/badge/Hackathon-Quipu_2026-A8481A?style=flat-square)](https://hackatonquipu.com/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-AWS_Amplify_%2B_Lambda-C38A36?style=flat-square)](https://main.d2cqf1ir62zffl.amplifyapp.com/)
 [![Corpus](https://img.shields.io/badge/Corpus-Open_Quipu-2F5D46?style=flat-square)](dataset/README.md)
 [![Analysis](https://img.shields.io/badge/Analysis-15_Explainable_Variables-365D73?style=flat-square)](analysis/quipu/README.md)
-[![Deploy](https://img.shields.io/badge/Deploy-AWS_Amplify_%2B_Docker-C38A36?style=flat-square)](docs/deploy-aws-amplify.md)
 [![License](https://img.shields.io/badge/Code_license-MIT-2F5D46?style=flat-square)](LICENSE)
 
 **Exploring structural, numerical, and relative-color compatibility between archaeological quipus and the 1549 Huánuco ethnohistorical model — variable by variable, with cord-level evidence and 3D inspection.**
 
-**[The challenge](#the-challenge)** · **[Explainable algorithm](#explainable-huanuco-algorithm)** · **[3D viewer & Amplify](#deploy-and-run-the-3d-viewer)** · **[How to cite](#how-to-cite)** · **[Team](#team)**
+**[Live 3D Demo (AWS)](https://main.d2cqf1ir62zffl.amplifyapp.com/)** · **[Explainable Huánuco Ranking](https://main.d2cqf1ir62zffl.amplifyapp.com/#/huanuco)** · **[Algorithm](#explainable-huanuco-algorithm)** · **[Deploy on AWS](#deploy-and-run-the-3d-viewer)** · **[How to cite](#how-to-cite)**
 
 </div>
 
@@ -100,16 +100,17 @@ Built with the Python standard library only (zero third-party dependencies):
 
 ## Deploy and run the 3D viewer
 
-### Deploy on AWS Amplify Hosting
+### Live 100% AWS deployment (AWS Amplify + AWS Lambda)
 
-The repository includes [`amplify.yml`](amplify.yml) for **AWS Amplify Hosting** (automated Node build + 15 React tests + 8 timeline tests) and [`Dockerfile`](Dockerfile) + `/healthz` for the on-demand Python 3D backend (AWS App Runner / Render).
+- **3D Catalog (opens on #1 `QU0150 / KH0154`):** https://main.d2cqf1ir62zffl.amplifyapp.com/
+- **Explainable Huánuco Ranking (15 variables, live weight sliders, sensitivity presets, cord alignment & `B01–B12` blocks):** https://main.d2cqf1ir62zffl.amplifyapp.com/#/huanuco
 
-See the complete step-by-step guide: **[`docs/deploy-aws-amplify.md`](docs/deploy-aws-amplify.md)**.
+The repository includes [`amplify.yml`](amplify.yml) for **AWS Amplify** (automated Node build + React & timeline tests) and [`Dockerfile.lambda`](Dockerfile.lambda) (Python 3.12 + AWS Lambda Web Adapter, `RESPONSE_STREAM`, `/healthz`) for the serverless 3D & ranking API on **AWS Lambda**. See **[`docs/deploy-aws-amplify.md`](docs/deploy-aws-amplify.md)** for full commands.
 
 ### Run locally
 
 ```sh
-# 1. Start the 3D catalog and group-similarity server (port 8766)
+# 1. Start the 3D catalog, Level 1 ranking, and group-similarity server (port 8766)
 QUIPU_COMPACT_MESHES=1 python3 visualization/serve_3d.py --port 8766
 
 # 2. Start the React 3D viewer (port 5173)
@@ -132,11 +133,11 @@ python3 -I -X utf8 analysis/quipu/front_export.py
 python3 -I -X utf8 analysis/quipu/report_s2.py
 python3 -m pytest analysis/quipu/tests -q
 
-# 3D reconstruction library — 52 tests
+# 3D reconstruction library — 53 tests
 python3 -m unittest discover -s analysis/reconstruction -p 'test_*.py'
 python3 analysis/reconstruction/validate_corpus.py
 
-# React viewer & 3D timeline — 23 Node tests + Vite build
+# React viewer & 3D timeline — 24 Node tests + Vite build
 npm --prefix visualization/react-viewer ci
 npm --prefix visualization/react-viewer test
 node --test "visualization/tests/*.test.js"
@@ -162,11 +163,12 @@ hackaton-quipu-2026/
 ├── README.md                      Project overview, reproduction, and citation
 ├── LICENSE                        MIT License (Team Coinage)
 ├── CITATION.cff                   Machine-readable citation metadata (GitHub Cite button)
-├── amplify.yml                    AWS Amplify Hosting build & test specification
+├── amplify.yml                    AWS Amplify build & test specification
+├── Dockerfile.lambda              Serverless AWS Lambda Container Image (Lambda Web Adapter)
 ├── Dockerfile                     Containerized 3D API + Caddy viewer server
 ├── analysis/
 │   ├── quipu/                     Primary explainable Huánuco algorithm & 27 tests (Juan Aquino Espinoza)
-│   └── reconstruction/            Procedural 2D/3D scene builder & 52 tests (stdlib only)
+│   └── reconstruction/            Procedural 2D/3D scene builder & 53 tests (stdlib only)
 ├── visualization/
 │   ├── serve_3d.py                On-demand 3D catalog & JSON/glTF server (/healthz, optional CORS)
 │   ├── quipu_renderer/            SVG, PNG, glTF renderer and standalone viewer

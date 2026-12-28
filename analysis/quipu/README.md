@@ -29,7 +29,7 @@ Outputs go to `dataset/processed/level-one/`, which Git ignores. The export neve
 | `similarity.py`                            | 15 similarities to the model, each with its evidence                                          |
 | `scoring.py`                               | Weighted score, contribution of each variable, and eligibility gates                          |
 | `build_features.py`, `build_similarity.py` | Write the feature, similarity and score tables                                                |
-| `front_export.py`                          | Group-to-group neighbors for the viewer, plus `huanuco-ranking.json` (not read by the viewer) |
+| `front_export.py`                          | Group-to-group neighbors (`group-patterns.json`) + `huanuco-ranking.json` (published in `dataset/processed/` and rendered in `#/huanuco`) |
 | `report_s1.py`, `report_s2.py`             | Tables and figure for the reports                                                             |
 | `fix_model_subsidiaries.py`, `model/`      | Model inputs: the original `cords.csv`, group spacing, and the corrected model                |
 | `tests/`                                   | 27 tests                                                                                      |

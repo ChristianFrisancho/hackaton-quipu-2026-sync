@@ -14,6 +14,20 @@ export function useHuanuco() {
   return state;
 }
 
+// Juan Aquino Espinoza's Level 1 explainable Huánuco ranking (586 records, 15 variables, top-50 evidence).
+export function useHuanucoRanking() {
+  const { api } = useServices();
+  const [state, setState] = useState({ data: null, error: null });
+  useEffect(() => {
+    if (!api.huanucoRanking) return;
+    api
+      .huanucoRanking()
+      .then((data) => setState({ data, error: null }))
+      .catch((error) => setState({ data: null, error: error.message }));
+  }, [api]);
+  return state;
+}
+
 // Step through a ranked list of matches by hand or on a timer.
 export function useCarousel(length, resetKey, intervalMs = 3200) {
   const [index, setIndex] = useState(0);

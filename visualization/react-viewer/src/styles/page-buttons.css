@@ -26,7 +26,7 @@
 .hv-top > a {
   justify-self: start;
 }
-.hv-top button {
+.hv-top button.icon-only {
   width: 34px;
   padding: 0;
 }

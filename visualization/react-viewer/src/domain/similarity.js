@@ -19,6 +19,12 @@ export const isClose = (a, b, deltaPoints) => comparable(a, b) && Math.abs(delta
 // The scores the analysis gave one pair of groups, as short labels (the overall distance is shown on its own).
 export function scoreChips(h) {
   return [
+    h.order_distance != null && `Order ±25% ${pct(h.order_distance)}%`,
+    h.pairs_distance != null && `Pairs ${pct(h.pairs_distance)}%`,
+    h.round_distance != null && `Round ${pct(h.round_distance)}%`,
+    h.scale_distance != null && `Scale ${pct(h.scale_distance)}%`,
+    h.color_distance != null && `Rel. color ${pct(h.color_distance)}%`,
+    h.huanuco_rank != null && `Huánuco #${h.huanuco_rank}`,
     h.shape_distance != null && `Shape L2 ${h.shape_distance}`,
     h.knot_distance != null && `Knots ${pct(h.knot_distance)}%`,
     h.branch_distance != null && `Branches ${pct(h.branch_distance)}%`,

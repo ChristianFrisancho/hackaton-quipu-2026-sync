@@ -3,9 +3,10 @@ import { catalogLabel } from "../hooks/useCatalog.js";
 import Icon from "../common/Icon.jsx";
 
 // The title of the open quipu, the search over the catalog, the quipu switcher, the Huánuco page and the theme button.
-export default function Header({ title, subtitle, catalog, activeKey, dark, onToggleTheme }) {
+export default function Header({ title, subtitle, catalog, activeKey, huanuco, dark, onToggleTheme }) {
   const { matches, search, setSearch } = catalog;
   const listed = matches.some((c) => pageKey(c.href) === activeKey);
+  const huanucoLabel = huanuco?.rank != null ? `Huánuco #${huanuco.rank}` : "Huánuco ranking";
   return (
     <header className="hud-top">
       <div className="brand">
@@ -19,7 +20,7 @@ export default function Header({ title, subtitle, catalog, activeKey, dark, onTo
         <input
           id="catalog-search"
           type="search"
-          placeholder="Search QU, KH or place"
+          placeholder="Search QU, KH, place or #rank"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -35,7 +36,7 @@ export default function Header({ title, subtitle, catalog, activeKey, dark, onTo
           ))}
         </select>
         <a className="btn" href="#/huanuco">
-          Compare with Huánuco
+          {huanucoLabel}
         </a>
         <button
           type="button"

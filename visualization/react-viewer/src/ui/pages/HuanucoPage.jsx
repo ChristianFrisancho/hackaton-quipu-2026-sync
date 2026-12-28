@@ -3,7 +3,8 @@ import { parseHref } from "../../domain/routes.js";
 import Icon from "../common/Icon.jsx";
 import ComparisonGrid from "../comparison/ComparisonGrid.jsx";
 import { CarouselControls, GroupPicker, Ranking } from "../comparison/Controls.jsx";
-import { useCarousel, useHuanuco } from "../hooks/useHuanuco.js";
+import HuanucoRankingView from "../comparison/HuanucoRankingView.jsx";
+import { useCarousel, useHuanuco, useHuanucoRanking } from "../hooks/useHuanuco.js";
 
 const total = (values) => values.reduce((a, b) => a + b, 0).toLocaleString("en");
 const pendants = (n) => `${n} ${n === 1 ? "pendant" : "pendants"}`;
@@ -54,8 +55,11 @@ function matchSide(hit) {
   };
 }
 
-// The Huánuco quipu against the catalog: pick a reference group, then step through the catalog groups closest to it.
-export default function HuanucoPage({ dark, onToggleTheme }) {
+// The Huánuco quipu against the catalog: defaults to Juan Aquino Espinoza's Level 1 explainable ranking (586 quipus,
+// 15 variables, adjustable weights, top-50 evidence) with a toggle to the G1–G7 group-by-group proportion comparison.
+export default function HuanucoPage({ dark, onToggleTheme, initialKey = null }) {
+  const [view, setView] = useState("ranking");
+  const ranking = useHuanucoRanking();
   const { data, error } = useHuanuco();
   const [group, setGroup] = useState(null);
   useEffect(() => {
@@ -77,39 +81,69 @@ export default function HuanucoPage({ dark, onToggleTheme }) {
           3D catalog
         </a>
         <h1>Huánuco</h1>
-        <button
-          type="button"
-          className="btn icon-only"
-          aria-label={dark ? "Switch to white" : "Switch to black"}
-          onClick={onToggleTheme}
-        >
-          <Icon name="contrast" />
-        </button>
-      </header>
-      {error && <p className="hv-error">The Huánuco comparison is unavailable: {error}</p>}
-
-      <section className="hv-eq" aria-label="Group comparison">
-        <div className="hv-eq-bar">
-          <GroupPicker names={names} sizes={sizes} selected={group} onSelect={setGroup} label="Huánuco group" />
-          <CarouselControls
-            index={carousel.index}
-            count={matches.length}
-            onPrev={carousel.prev}
-            onNext={carousel.next}
-            playing={carousel.playing}
-            onTogglePlay={carousel.togglePlay}
-          />
+        <div className="hv-top-right">
+          <div className="seg" role="tablist" aria-label="Huánuco comparison mode">
+            <button
+              type="button"
+              className="btn"
+              role="tab"
+              aria-selected={view === "ranking"}
+              aria-pressed={view === "ranking"}
+              onClick={() => setView("ranking")}
+            >
+              Explainable ranking (Level 1)
+            </button>
+            <button
+              type="button"
+              className="btn"
+              role="tab"
+              aria-selected={view === "groups"}
+              aria-pressed={view === "groups"}
+              onClick={() => setView("groups")}
+            >
+              Group-to-group (G1–G7)
+            </button>
+          </div>
+          <button
+            type="button"
+            className="btn icon-only"
+            aria-label={dark ? "Switch to white" : "Switch to black"}
+            onClick={onToggleTheme}
+          >
+            <Icon name="contrast" />
+          </button>
         </div>
-        {entry && (
-          <ComparisonGrid
-            a={referenceSide(group, entry)}
-            b={hit && matchSide(hit)}
-            score={{ value: hit ? hit.distance.toFixed(3) : "—", caption: scoreCaption(entry, hit) }}
-            dark={dark}
-          />
-        )}
-        <Ranking matches={matches} index={carousel.index} onPick={carousel.setIndex} />
-      </section>
+      </header>
+
+      {view === "ranking" ? (
+        <HuanucoRankingView data={ranking.data} error={ranking.error} dark={dark} initialKey={initialKey} />
+      ) : (
+        <>
+          {error && <p className="hv-error">The Huánuco comparison is unavailable: {error}</p>}
+          <section className="hv-eq" aria-label="Group comparison">
+            <div className="hv-eq-bar">
+              <GroupPicker names={names} sizes={sizes} selected={group} onSelect={setGroup} label="Huánuco group" />
+              <CarouselControls
+                index={carousel.index}
+                count={matches.length}
+                onPrev={carousel.prev}
+                onNext={carousel.next}
+                playing={carousel.playing}
+                onTogglePlay={carousel.togglePlay}
+              />
+            </div>
+            {entry && (
+              <ComparisonGrid
+                a={referenceSide(group, entry)}
+                b={hit && matchSide(hit)}
+                score={{ value: hit ? hit.distance.toFixed(3) : "—", caption: scoreCaption(entry, hit) }}
+                dark={dark}
+              />
+            )}
+            <Ranking matches={matches} index={carousel.index} onPick={carousel.setIndex} />
+          </section>
+        </>
+      )}
     </div>
   );
 }

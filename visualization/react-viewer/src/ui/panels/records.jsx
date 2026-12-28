@@ -3,14 +3,44 @@ import { childrenOf } from "../../domain/selection.js";
 import { Card, Chip, Facts, mono } from "../common/Facts.jsx";
 import ColorDetails from "./ColorDetails.jsx";
 
-export function EmptyRecord() {
+function HuanucoSummary({ huanuco, activeKey }) {
+  if (!huanuco) return null;
+  const g = huanuco.gates || {};
   return (
-    <Card eyebrow="Record" title="Select a cord or knot">
-      <p className="foot">
-        Click it in the model or pick it from the cord list. The panel shows what the source records, where each number
-        comes from, and how the element relates to the rest of the quipu.
-      </p>
+    <Card
+      eyebrow="Huánuco Level 1 (explainable)"
+      title={huanuco.rank != null ? `Rank #${huanuco.rank} · S_f ${Number(huanuco.S_f).toFixed(3)}` : "Excluded by C1"}
+    >
+      <Facts
+        rows={[
+          ["Score S_f", `${Number(huanuco.S_f).toFixed(4)} (${huanuco.n_missing ?? 0} missing vars)`],
+          ["C1 gate", g.C1_evaluable ? (g.C1_fuerte ? "Evaluable · strong (≥80%)" : "Evaluable") : "Excluded"],
+          ["C3 accounting", g.C3_contable ? "Benford consistent (≥0.6)" : "Non-Benford"],
+          ["C2 warning", g.C2_advertencia || false],
+          ["Above median", huanuco.suman?.length ? huanuco.suman.join(", ") : false],
+          ["Below median", huanuco.restan?.length ? huanuco.restan.join(", ") : false],
+        ]}
+      />
+      <div className="links">
+        <a className="sim-open" href={activeKey ? `#/huanuco/${activeKey}` : "#/huanuco"}>
+          Inspect all 15 variables →
+        </a>
+      </div>
     </Card>
+  );
+}
+
+export function EmptyRecord({ huanuco, activeKey }) {
+  return (
+    <>
+      <HuanucoSummary huanuco={huanuco} activeKey={activeKey} />
+      <Card eyebrow="Record" title="Select a cord or knot">
+        <p className="foot">
+          Click it in the model or pick it from the cord list. The panel shows what the source records, where each number
+          comes from, and how the element relates to the rest of the quipu.
+        </p>
+      </Card>
+    </>
   );
 }
 
@@ -37,25 +67,28 @@ export function GroupRecord({ group, world }) {
   );
 }
 
-export function PrimaryRecord({ cord, groups }) {
+export function PrimaryRecord({ cord, groups, huanuco, activeKey }) {
   const recorded = cord.length_source === "recorded";
   return (
-    <Card eyebrow="Primary cord" title="Primary cord">
-      <Facts
-        rows={[
-          [
-            "Length",
-            <>
-              {cord.length_cm} cm <Chip source={recorded ? "recorded" : "missing"} />
-              {recorded ? "" : " (drawn to span the groups)"}
-            </>,
-          ],
-          ["Color", <ColorDetails cord={cord} />],
-          ["Ply", cord.twist || "not recorded"],
-          ["Groups", groups.length],
-        ]}
-      />
-    </Card>
+    <>
+      <HuanucoSummary huanuco={huanuco} activeKey={activeKey} />
+      <Card eyebrow="Primary cord" title="Primary cord">
+        <Facts
+          rows={[
+            [
+              "Length",
+              <>
+                {cord.length_cm} cm <Chip source={recorded ? "recorded" : "missing"} />
+                {recorded ? "" : " (drawn to span the groups)"}
+              </>,
+            ],
+            ["Color", <ColorDetails cord={cord} />],
+            ["Ply", cord.twist || "not recorded"],
+            ["Groups", groups.length],
+          ]}
+        />
+      </Card>
+    </>
   );
 }
 

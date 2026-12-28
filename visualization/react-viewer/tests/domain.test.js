@@ -17,6 +17,7 @@ import { pageKey, parseHref, parseRoute, recordHref } from "../src/domain/routes
 import { catalogGroupOf, groupsFromCords, relatedIds, stepFrom } from "../src/domain/selection.js";
 import { parseSets } from "../src/domain/sets.js";
 import { comparable, isClose, pickPack, scoreChips, scoreOf, shares } from "../src/domain/similarity.js";
+import { filterRanking, presetWeights, recomputeRanking } from "../src/domain/huanucoRanking.js";
 
 const cord = (id, extra = {}) => ({ userData: { cord_id: id, label: id, ...extra } });
 const primary = { userData: {} };
@@ -56,7 +57,8 @@ test("routes: addresses become pages and back", () => {
   assert.equal(pageKey("QU0001_KH0002_3d.html"), "QU0001_KH0002");
   assert.deepEqual(parseRoute("#/QU0001_KH0002/group-77"), { key: "QU0001_KH0002", group: "77", page: "viewer" });
   assert.equal(parseRoute("#/huanuco").page, "huanuco");
-  assert.equal(parseRoute("").key, "QU0442_KH0457"); // an empty address opens the default quipu
+  assert.equal(parseRoute("#/huanuco/QU0442_KH0457").huanucoKey, "QU0442_KH0457");
+  assert.equal(parseRoute("").key, "QU0150_KH0154"); // an empty address opens the #1 Level 1 candidate
   assert.equal(recordHref({ key: "QU1_KH1", group: "5" }), "#/QU1_KH1/group-5");
   assert.equal(recordHref({ key: "QU1_KH1", group: null }), "#/QU1_KH1");
 });
@@ -172,6 +174,85 @@ test("a missing value is never called equal, nor different", () => {
     "Knots 57%",
     "Total ratio 1.07×",
   ]);
+  assert.deepEqual(
+    scoreChips({
+      order_distance: 0.2,
+      pairs_distance: 0.5,
+      round_distance: 0.25,
+      scale_distance: 0.1,
+      color_distance: 0.4,
+      huanuco_rank: 1,
+    }),
+    ["Order ±25% 80%", "Pairs 50%", "Round 75%", "Scale 90%", "Rel. color 60%", "Huánuco #1"],
+  );
+});
+
+test("huanucoRanking mirrors scoring.combine: missing=0, C1 gates, presets, and filters", () => {
+  const vars = {
+    s_align: { fuerza: "A", orden: true },
+    s_blocks12: { fuerza: "A", orden: true },
+    s_round: { fuerza: "A", orden: false },
+    s_cycle: { fuerza: "Cr", orden: true },
+  };
+  const defW = { s_align: 1, s_blocks12: 1, s_round: 1, s_cycle: 0.25 };
+  assert.deepEqual(presetWeights("no_color", vars, defW), { s_align: 1, s_blocks12: 1, s_round: 1, s_cycle: 0 });
+  assert.deepEqual(presetWeights("order_only", vars, defW), { s_align: 1, s_blocks12: 1, s_round: 0, s_cycle: 0 });
+  assert.deepEqual(presetWeights("blocks_only", vars, defW), { s_align: 0, s_blocks12: 1, s_round: 0, s_cycle: 0 });
+
+  const recs = [
+    {
+      record_key: "QU0150:1",
+      quipu_id: "QU0150",
+      okr_id: "KH0154",
+      alias: "UR1138",
+      provenance: "Ica",
+      rank: 1,
+      S_f: 0.65,
+      gates: { C1_evaluable: true, C1_fuerte: true, C3_contable: true },
+      s: { s_align: 0.8, s_blocks12: 0.5, s_round: 0.7, s_cycle: null },
+      evidence: { s_align: {} },
+    },
+    {
+      record_key: "QU0120:1",
+      quipu_id: "QU0120",
+      okr_id: "KH0123",
+      alias: "UR1109",
+      provenance: "Ica",
+      rank: 2,
+      S_f: 0.61,
+      gates: { C1_evaluable: true, C1_fuerte: false, C3_contable: true },
+      s: { s_align: 0.2, s_blocks12: 1.0, s_round: 0.4, s_cycle: 0.4 },
+    },
+    {
+      record_key: "QU0580:1",
+      quipu_id: "QU0580",
+      okr_id: "KH0595",
+      provenance: null,
+      rank: null,
+      S_f: 0.0,
+      gates: { C1_evaluable: false, C1_fuerte: false, C3_contable: false },
+      s: { s_align: 1.0, s_blocks12: 1.0, s_round: 1.0, s_cycle: 1.0 },
+    },
+  ];
+
+  // Under default weights, QU0150 has (0.8 + 0.5 + 0.7 + 0)/3.25 = 2.0/3.25 = 0.6154 > QU0120 (1.7/3.25 = 0.5231).
+  const byDef = recomputeRanking(recs, defW);
+  assert.equal(byDef[0].record_key, "QU0150:1");
+  assert.equal(byDef[0].rank, 1);
+  assert.ok(Math.abs(byDef[0].S_f - 2.0 / 3.25) < 1e-9);
+  assert.equal(byDef[2].record_key, "QU0580:1");
+  assert.equal(byDef[2].rank, null); // C1_evaluable=false stays unranked even with s=1
+
+  // Under blocks_only, QU0120 (s_blocks12=1.0) jumps ahead of QU0150 (s_blocks12=0.5).
+  const byBlocks = recomputeRanking(recs, presetWeights("blocks_only", vars, defW));
+  assert.equal(byBlocks[0].record_key, "QU0120:1");
+  assert.equal(byBlocks[0].rank, 1);
+  assert.equal(byBlocks[0].defaultRank, 2);
+
+  assert.equal(filterRanking(byDef, { onlyEvaluable: true }).length, 2);
+  assert.equal(filterRanking(byDef, { onlyEvaluable: true, onlyStrong: true }).length, 1);
+  assert.equal(filterRanking(byDef, { onlyEvaluable: true, onlyWithEvidence: true }).length, 1);
+  assert.equal(filterRanking(byDef, { onlyEvaluable: false, query: "KH0595" }).length, 1);
 });
 
 test("framing: a large quipu hangs off the bottom but never goes under the toolbar", () => {

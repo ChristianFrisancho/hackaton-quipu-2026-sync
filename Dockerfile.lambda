@@ -1,0 +1,20 @@
+# Lightweight serverless container image for AWS Lambda + AWS Lambda Web Adapter (100% AWS backend).
+# Build for AWS Lambda with:
+#   docker build --platform linux/amd64 --provenance=false --sbom=false -f Dockerfile.lambda -t quipu-3d-lambda .
+FROM python:3.12-slim
+COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:1.1.0 /lambda-adapter /opt/extensions/lambda-adapter
+
+WORKDIR /app
+COPY analysis/reconstruction/ ./analysis/reconstruction/
+COPY visualization/serve_3d.py ./visualization/
+COPY visualization/quipu_renderer/ ./visualization/quipu_renderer/
+COPY dataset/raw/open-quipu/large/quipus.sqlite ./dataset/raw/open-quipu/large/
+COPY dataset/processed/group-patterns.json dataset/processed/visual-search.json dataset/processed/huanuco-ranking.json ./dataset/processed/
+
+ENV AWS_LWA_PORT=8766 \
+    AWS_LWA_INVOKE_MODE=response_stream \
+    AWS_LWA_READINESS_CHECK_PATH=/healthz \
+    QUIPU_COMPACT_MESHES=1 \
+    QUIPU_CORS_ORIGIN=*
+
+CMD ["python", "-B", "-u", "visualization/serve_3d.py", "--port", "8766"]

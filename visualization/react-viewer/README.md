@@ -23,20 +23,18 @@ Open the [jury example QU0124 / KH0127](http://127.0.0.1:5173/#/QU0124_KH0127) o
 npm --prefix visualization/react-viewer test
 ```
 
-`QUIPU_BACKEND` overrides the server address. Routes: `#/<QU>_<KH>`, `#/<QU>_<KH>/group-<id>`, `#/huanuco`.
-Data: `GET /api/<QU>_<KH>.json` (the object the original page embeds as `QUIPU`), `GET /api/catalog.json`,
-`GET /api/huanuco.json`. Huánuco comparison and group matches use the committed
-`dataset/processed/group-patterns.json` export. Its combined neighbors come from
-`analysis/quipu/front_export.py`; the generator of its other metrics is pending. Serve the full-corpus demo locally until
-the organizers confirm public distribution. See the [submission review](../../presentation/README.md#submission-review).
+`QUIPU_BACKEND` overrides the server address. Routes: `#/<QU>_<KH>`, `#/<QU>_<KH>/group-<id>`, `#/huanuco`, `#/huanuco/<QU>_<KH>`.
+Data: `GET /api/<QU>_<KH>.json` (the object the original page embeds as `QUIPU`, enriched with `huanuco_level_one`), `GET /api/catalog.json`,
+`GET /api/huanuco-ranking.json` (Juan Aquino Espinoza's Level 1 explainable ranking across 586 records, 15 variables, adjustable weights, and top-50 cord/block evidence from `dataset/processed/huanuco-ranking.json`), and `GET /api/huanuco.json`.
+Group matches in `dataset/processed/group-patterns.json` (`combined_neighbors`) also come from `analysis/quipu/front_export.py`.
 
 With both servers running, set `CHROME_BIN` to the Chrome or Chromium executable and run `npm --prefix visualization/react-viewer run test:browser`
 with Node 24. The test checks KH0127 group selection, side-by-side 3D comparison, the transition to Huánuco with a group
 selected, and the Huánuco carousel.
 
-## Deploy on AWS Amplify
+## Deploy on AWS (Amplify + Lambda)
 
-The repository root includes [`amplify.yml`](../../amplify.yml) for **AWS Amplify Hosting** (which runs all 15 React tests, 8 timeline tests, and the Vite build automatically) plus [`Dockerfile`](../../Dockerfile) with `/healthz` and optional `QUIPU_CORS_ORIGIN` for the on-demand Python 3D backend (AWS App Runner or Render). You can connect frontend and backend via Amplify reverse-proxy rewrites (`200`) or by setting `VITE_API_BASE`. Full step-by-step guide: **[`docs/deploy-aws-amplify.md`](../../docs/deploy-aws-amplify.md)**.
+The repository root includes [`amplify.yml`](../../amplify.yml) for **AWS Amplify** (which runs all React tests, timeline tests, and the Vite build automatically) plus [`Dockerfile.lambda`](../../Dockerfile.lambda) for **AWS Lambda Container Image** (AWS Lambda Web Adapter + `RESPONSE_STREAM`, `/healthz`, `QUIPU_CORS_ORIGIN=*`). Connect frontend and backend via `VITE_API_BASE` or Amplify reverse-proxy rewrites (`200`). Full step-by-step guide: **[`docs/deploy-aws-amplify.md`](../../docs/deploy-aws-amplify.md)**.
 
 ## Deploy on Render
 

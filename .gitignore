@@ -223,10 +223,11 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Generated research outputs; original datasets and guides are tracked
-# Keep the two viewer data inputs needed for localhost 3D matching & Huanuco out of the box
+# Keep the viewer data inputs needed for localhost 3D matching & Huánuco out of the box
 /dataset/processed/*
 !/dataset/processed/visual-search.json
 !/dataset/processed/group-patterns.json
+!/dataset/processed/huanuco-ranking.json
 /runtime/python/
 
 # Operating system and frontend build artifacts

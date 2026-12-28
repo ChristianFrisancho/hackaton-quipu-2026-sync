@@ -10,4 +10,5 @@ dataset/sources
 dataset/processed/**
 !dataset/processed/group-patterns.json
 !dataset/processed/visual-search.json
+!dataset/processed/huanuco-ranking.json
 presentation

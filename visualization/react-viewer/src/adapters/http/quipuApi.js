@@ -12,5 +12,6 @@ export function createQuipuApi(fetchImpl = (...args) => fetch(...args), base = a
     record: (key) => getJson(fetchImpl, resolveAssetUrl(`/api/${key}.json`, base)),
     catalog: () => getJson(fetchImpl, resolveAssetUrl("/api/catalog.json", base)),
     huanuco: () => getJson(fetchImpl, resolveAssetUrl("/api/huanuco.json", base)),
+    huanucoRanking: () => getJson(fetchImpl, resolveAssetUrl("/api/huanuco-ranking.json", base)),
   };
 }

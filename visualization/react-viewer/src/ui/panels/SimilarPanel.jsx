@@ -23,7 +23,13 @@ function NeighborCard({ h, metric, onCompare }) {
         <span className="chip m">
           {h.size}p · {h.total != null ? h.total.toLocaleString("en") : "∅"}
         </span>
-        {h.shape_distance != null && <span className="chip m">L2 {h.shape_distance}</span>}
+        {h.order_distance != null && <span className="chip m">Order {pct(h.order_distance)}%</span>}
+        {h.pairs_distance != null && <span className="chip m">Pairs {pct(h.pairs_distance)}%</span>}
+        {h.round_distance != null && <span className="chip m">Round {pct(h.round_distance)}%</span>}
+        {h.scale_distance != null && <span className="chip i">Scale {pct(h.scale_distance)}%</span>}
+        {h.color_distance != null && <span className="chip i">Rel. color {pct(h.color_distance)}%</span>}
+        {h.huanuco_rank != null && <span className="chip m">Huánuco #{h.huanuco_rank}</span>}
+        {h.order_distance == null && h.shape_distance != null && <span className="chip m">L2 {h.shape_distance}</span>}
         {h.knot_distance != null && <span className="chip m">Knots {pct(h.knot_distance)}%</span>}
         {h.branch_distance != null && <span className="chip i">Branch {pct(h.branch_distance)}%</span>}
         {h.total_ratio != null && <span className="chip i">{h.total_ratio}×</span>}
@@ -45,9 +51,14 @@ function Notices({ note, metric, neighbors }) {
   return (
     <>
       {note && <p className="foot">{note}</p>}
+      {metric === "combined" && neighbors.length > 0 && (
+        <p className="foot">
+          Explainable Level 1 similarity (order ±25%, equal pairs, roundness, scale, relative color).
+        </p>
+      )}
       {metric === "combined" && neighbors.length > 0 && best < 75 && (
         <div className="sim-notice">
-          <strong>No strong match in corpus (closest is {best}%).</strong> This group is unusual in scale, knot tiers,
+          <strong>No strong match in corpus (closest is {best}%).</strong> This group is unusual in scale, proportions,
           or cord count; closest available records are shown below.
         </div>
       )}

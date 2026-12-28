@@ -3,7 +3,7 @@ import { pageKey } from "../../domain/routes.js";
 import { useServices } from "../services.jsx";
 
 export const catalogLabel = (c) =>
-  `${c.quipu_id} / ${c.okr_id}${c.alias ? ` · ${c.alias}` : ""}${c.provenance ? ` · ${c.provenance}` : ""}`;
+  `${c.quipu_id} / ${c.okr_id}${c.alias ? ` · ${c.alias}` : ""}${c.provenance ? ` · ${c.provenance}` : ""}${c.huanuco_rank != null ? ` · #${c.huanuco_rank}` : ""}`;
 
 // Every openable quipu, a search over them, and the one currently open. A failed load leaves an empty catalog:
 // the page still works for the record in the address bar.

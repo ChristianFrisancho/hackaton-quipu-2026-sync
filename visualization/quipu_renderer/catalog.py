@@ -21,6 +21,15 @@ def _group_patterns(directory):
     return json.loads((directory / "group-patterns.json").read_bytes())
 
 
+@lru_cache(maxsize=1)
+def _huanuco_ranking(directory):
+    for rel in ("huanuco-ranking.json", "level-one/front/huanuco-ranking.json"):
+        path = directory / rel
+        if path.is_file():
+            return json.loads(path.read_bytes())
+    return None
+
+
 def visual_search(directory):
     with _report_lock:
         return _visual_search(directory)
@@ -29,6 +38,24 @@ def visual_search(directory):
 def group_patterns(directory):
     with _report_lock:
         return _group_patterns(directory)
+
+
+def huanuco_ranking(directory):
+    with _report_lock:
+        return _huanuco_ranking(directory)
+
+
+def huanuco_ranking_index(directory):
+    data = huanuco_ranking(directory)
+    if not data:
+        return {}
+    index = {}
+    for rec in data.get("records", []):
+        quipu_id = rec["record_key"].split(":", 1)[0]
+        okr_id = rec.get("okr_id")
+        if quipu_id and okr_id:
+            index[(quipu_id, okr_id)] = rec
+    return index
 
 
 def page_name(quipu_id, okr_id):

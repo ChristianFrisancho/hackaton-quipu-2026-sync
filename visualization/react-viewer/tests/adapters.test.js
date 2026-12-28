@@ -18,12 +18,14 @@ test("QuipuApi asks the right addresses and returns the parsed JSON", async () =
   assert.deepEqual(await api.record("QU0001_KH0002"), { url: "/api/QU0001_KH0002.json" });
   assert.deepEqual(await api.catalog(), { url: "/api/catalog.json" });
   assert.deepEqual(await api.huanuco(), { url: "/api/huanuco.json" });
-  assert.equal(asked.length, 3);
+  assert.deepEqual(await api.huanucoRanking(), { url: "/api/huanuco-ranking.json" });
+  assert.equal(asked.length, 4);
 });
 
 test("resolveAssetUrl and QuipuApi support an explicit backend origin", async () => {
   const api = createQuipuApi(async (url) => ({ ok: true, json: async () => ({ url }) }), "https://api.example.com");
   assert.deepEqual(await api.catalog(), { url: "https://api.example.com/api/catalog.json" });
+  assert.deepEqual(await api.huanucoRanking(), { url: "https://api.example.com/api/huanuco-ranking.json" });
   assert.equal(
     resolveAssetUrl("QU0150_KH0154.glb", "https://api.example.com"),
     "https://api.example.com/QU0150_KH0154.glb",
@@ -39,6 +41,7 @@ test("QuipuApi rejects with the reason instead of returning something half-forme
   const api = createQuipuApi(respond(null, false, 404));
   await assert.rejects(() => api.record("QU9999_KH9999"), /404 Not Found/);
   await assert.rejects(() => api.huanuco(), /404/);
+  await assert.rejects(() => api.huanucoRanking(), /404/);
 });
 
 test("ThemeStore remembers the choice and falls back to light", () => {

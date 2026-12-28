@@ -12,6 +12,7 @@ export default function Drawer({
   world,
   groups,
   selection,
+  activeKey,
   onSelect,
   metric,
   setMetric,
@@ -52,7 +53,14 @@ export default function Drawer({
         </div>
         <div className="drawer-body">
           {drawer.tab === "record" && (
-            <RecordPanel world={world} selection={selection} groups={groups} onSelect={onSelect} />
+            <RecordPanel
+              world={world}
+              selection={selection}
+              groups={groups}
+              huanuco={data?.huanuco_level_one ?? null}
+              activeKey={activeKey}
+              onSelect={onSelect}
+            />
           )}
           {drawer.tab === "similar" && data && (
             <SimilarPanel
