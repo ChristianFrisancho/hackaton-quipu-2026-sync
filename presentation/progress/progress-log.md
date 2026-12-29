@@ -2,7 +2,7 @@
 
 Generated from Git history by [`build_progress.py`](build_progress.py); do not edit by hand. Regenerate after `git fetch origin` with `python3 presentation/progress/build_progress.py`.
 
-Snapshot: 2026-12-28 17:43 America/Lima. All times are America/Lima (UTC-5). Branches read: `charles_analysis`, `deliverables-rules`, `evidence-viewer`, `front_avance_huanuco`, `main`, `paper-similarity-wording`, `presentation`, `quipu-evidence-handoff`, `quipu-renderer`, `react-refactor-merge`, `react-viewer`, `scientific-standards`. 33 commits (merges excluded from counts), 2026-11-27 to 2026-12-28. The first commit (Fri 27 22:36) is 4.1 h after the kickoff (Fri 27 18:30); 0 commits predate it.
+Snapshot: 2026-12-28 19:01 America/Lima. All times are America/Lima (UTC-5). Branches read: `charles_analysis`, `deliverables-rules`, `evidence-viewer`, `front_avance_huanuco`, `main`, `paper-similarity-wording`, `presentation`, `quipu-evidence-handoff`, `quipu-renderer`, `react-refactor-merge`, `react-viewer`, `scientific-standards`. 33 commits (merges excluded from counts), 2026-11-27 to 2026-12-28. The first commit (Fri 27 22:36) is 4.1 h after the kickoff (Fri 27 18:30); 0 commits predate it.
 
 Author names are shown as recorded by Git. Commits recorded under a shared name such as `team` are not attributed to a person here. Commit counts measure activity in the repository, not each member's contribution: research, design, mentoring checkpoints and the pitch are not commits.
 

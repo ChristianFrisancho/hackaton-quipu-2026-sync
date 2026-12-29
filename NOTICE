@@ -1,0 +1,28 @@
+Patterns in the Knots: Explainable Huánuco Similarity and Procedural 3D Reconstruction for Archaeological Quipus
+Copyright 2026 Team Coinage (Global Quipu Hackathon 2026)
+
+Authors:
+- Juan Aquino Espinoza (Lavacacharles)
+- Gabriel Eduardo Romero Diez (gabrielromerod)
+- Renzo Josimar Felix Aponte (RenzoFelixAponte)
+- Christian Maxim Ricardo Frisancho Mayorga (ChristianFrisancho)
+
+Repository: https://github.com/gabrielromerod/hackaton-quipu-2026
+Live 3D Viewer & Ranking: https://main.d2cqf1ir62zffl.amplifyapp.com/
+
+This product includes software developed by Team Coinage for the Global Quipu Hackathon 2026,
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Under Section 4(d) of the Apache License, Version 2.0, any redistribution or derivative work
+must include a readable copy of the attribution notices contained in this NOTICE file.
+
+Recommended academic citation (see CITATION.cff):
+  Aquino Espinoza, J., Romero Diez, G. E., Felix Aponte, R. J., & Frisancho Mayorga, C. M. R. (2026).
+  Patterns in the Knots: Explainable Huánuco Similarity and Procedural 3D Reconstruction for Archaeological Quipus
+  (Version 2.0.0) [Computer software]. Team Coinage, Global Quipu Hackathon 2026.
+  https://github.com/gabrielromerod/hackaton-quipu-2026
+
+Third-party data and software notices:
+- Open Quipu (rev. 00f56d77fd021ead55177dd046c34340638c2609), derived from The Open Khipu Repository (OKR) v2.1.0
+  (OKR Team, 2025, DOI: 10.5281/zenodo.18025748), retains its upstream license notices in dataset/raw/open-quipu/.
+- Three.js r147 (MIT License) is retained with its license notice in visualization/quipu_renderer/web/vendor/LICENSE.

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { parseHref } from "../../domain/routes.js";
 import Icon from "../common/Icon.jsx";
+import { LicenseFooter } from "../common/LicenseNotice.jsx";
 import ComparisonGrid from "../comparison/ComparisonGrid.jsx";
 import { CarouselControls, GroupPicker, Ranking } from "../comparison/Controls.jsx";
 import HuanucoRankingView from "../comparison/HuanucoRankingView.jsx";
@@ -144,6 +145,7 @@ export default function HuanucoPage({ dark, onToggleTheme, initialKey = null }) 
           </section>
         </>
       )}
+      <LicenseFooter />
     </div>
   );
 }

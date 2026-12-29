@@ -11,7 +11,7 @@ Cusco, Peru & online
 [![Live Demo](https://img.shields.io/badge/Live_Demo-AWS_Amplify_%2B_Lambda-C38A36?style=flat-square)](https://main.d2cqf1ir62zffl.amplifyapp.com/)
 [![Corpus](https://img.shields.io/badge/Corpus-Open_Quipu-2F5D46?style=flat-square)](dataset/README.md)
 [![Analysis](https://img.shields.io/badge/Analysis-15_Explainable_Variables-365D73?style=flat-square)](analysis/quipu/README.md)
-[![License](https://img.shields.io/badge/Code_license-MIT-2F5D46?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/Code_license-Apache_2.0-2F5D46?style=flat-square)](LICENSE)
 
 **Exploring structural, numerical, and relative-color compatibility between archaeological quipus and the 1549 Huánuco ethnohistorical model — variable by variable, with cord-level evidence and 3D inspection.**
 
@@ -161,7 +161,8 @@ Verify corpus integrity:
 ```text
 hackaton-quipu-2026/
 ├── README.md                      Project overview, reproduction, and citation
-├── LICENSE                        MIT License (Team Coinage)
+├── LICENSE                        Apache License 2.0 (Team Coinage)
+├── NOTICE                         Mandatory attribution & third-party notices (Apache-2.0 §4(d))
 ├── CITATION.cff                   Machine-readable citation metadata (GitHub Cite button)
 ├── amplify.yml                    AWS Amplify build & test specification
 ├── Dockerfile.lambda              Serverless AWS Lambda Container Image (Lambda Web Adapter)
@@ -172,10 +173,10 @@ hackaton-quipu-2026/
 ├── visualization/
 │   ├── serve_3d.py                On-demand 3D catalog & JSON/glTF server (/healthz, optional CORS)
 │   ├── quipu_renderer/            SVG, PNG, glTF renderer and standalone viewer
-│   └── react-viewer/              React 19 + Vite 7 + Three.js interactive 3D viewer (15 tests)
+│   └── react-viewer/              React 19 + Vite 7 + Three.js interactive 3D viewer (16 tests)
 ├── presentation/                  Paper, bilingual pitch (EN/ES), scripts, snapshot & build tests
 ├── docs/
-│   ├── deploy-aws-amplify.md      Step-by-step AWS Amplify + App Runner/Render deployment guide
+│   ├── deploy-aws-amplify.md      Step-by-step 100% AWS deployment guide (Amplify + Lambda + ECR)
 │   ├── level-one/                 Spanish analytical reports (S1, S2, data dictionary, SVG chart)
 │   ├── reference/                 Rules, Huánuco model, resources, and English translations
 │   ├── research/                  Dated research and audit notes
@@ -185,14 +186,14 @@ hackaton-quipu-2026/
 └── dataset/
     ├── raw/open-quipu/            Pinned Open Quipu snapshot (rev. 00f56d77)
     ├── sources/guides/            Source PDFs and reference images
-    └── processed/                 Tracked viewer inputs (visual-search.json, group-patterns.json)
+    └── processed/                 Tracked viewer inputs (visual-search.json, group-patterns.json, huanuco-ranking.json)
 ```
 
 ---
 
 ## How to cite
 
-Click **"Cite this repository"** in GitHub's sidebar (powered by [`CITATION.cff`](CITATION.cff)), or use:
+Click **"Cite this repository"** in GitHub's sidebar (powered by [`CITATION.cff`](CITATION.cff)), use the **Copy APA / Copy BibTeX** buttons in the live web app, or use:
 
 **APA**
 
@@ -206,7 +207,7 @@ Click **"Cite this repository"** in GitHub's sidebar (powered by [`CITATION.cff`
   title        = {{Patterns in the Knots: Explainable Hu\'anuco Similarity and Procedural 3D Reconstruction for Archaeological Quipus}},
   year         = {2026},
   version      = {2.0.0},
-  license      = {MIT},
+  license      = {Apache-2.0},
   publisher    = {GitHub},
   url          = {https://github.com/gabrielromerod/hackaton-quipu-2026}
 }
@@ -225,13 +226,13 @@ When citing the underlying archaeological data, please also cite the Open Khipu 
 | **Juan Aquino Espinoza**                      | Primary explainable Huánuco similarity (`analysis/quipu/`), 15 variables, group export      | [LinkedIn](https://pe.linkedin.com/in/juan-aquino-espinoza-300319315) · [GitHub](https://github.com/Lavacacharles)          |
 | **Gabriel Eduardo Romero Diez**               | Procedural reconstruction library, `quipu_renderer` (2D/3D/glTF), integration, deliverables | [LinkedIn](https://www.linkedin.com/in/gabriel-eduardo-romero-diez) · [GitHub](https://github.com/gabrielromerod)           |
 | **Renzo Josimar Felix Aponte**                | React 3D viewer (`visualization/react-viewer/`) and evidence interface                      | [LinkedIn](https://pe.linkedin.com/in/renzo-josimar-felix-aponte-85b858352) · [GitHub](https://github.com/RenzoFelixAponte) |
-| **Christian Maxim Ricardo Frisancho Mayorga** | 3D catalog integration, deployment setup, archived exploratory studies                      | [LinkedIn](https://pe.linkedin.com/in/christian-frisancho-41198428b) · [GitHub](https://github.com/ChristianFrisancho)      |
+| **Christian Maxim Ricardo Frisancho Mayorga** | 3D catalog integration, AWS Amplify + Lambda deployment, archived exploratory studies       | [LinkedIn](https://pe.linkedin.com/in/christian-frisancho-41198428b) · [GitHub](https://github.com/ChristianFrisancho)      |
 
 ---
 
 ## License, corpus use, and AI-use declaration
 
-- **Code license:** All original code in this repository is released under the **[MIT License](LICENSE)** (Copyright © 2026 Team Coinage).
+- **Code license & mandatory attribution:** All original code in this repository is released under the **[Apache License, Version 2.0](LICENSE)** (Copyright © 2026 Team Coinage). Under **Section 4(d)**, any redistribution or derivative work must include a readable copy of the attribution notices in **[`NOTICE`](NOTICE)** (and please cite [`CITATION.cff`](CITATION.cff) in research outputs).
 - **Corpus use:** The pinned Open Quipu snapshot (`rev. 00f56d77`, derived from OKR v2.1.0, DOI `10.5281/zenodo.18025748`) and organizers' reference guides retain their original licenses and the [Global Quipu Hackathon 2026 data-use conditions](docs/reference/event-rules.md#8-intellectual-property-data-and-openness).
 - **AI-use declaration:** AI coding assistants (Claude Code, OpenAI Codex, and Antigravity/Gemini) assisted with dataset profiling, literature synthesis, the explainable Level 1 similarity package (`analysis/quipu/`) and Spanish reports (`docs/level-one/`), the procedural 2D/3D reconstruction and rendering libraries (`analysis/reconstruction/`, `visualization/quipu_renderer/`), the React 3D viewer, AWS Amplify configuration, tests, paper, and bilingual pitch. Team Coinage reviewed, verified, and takes full responsibility for all code, numbers, and claims.
 

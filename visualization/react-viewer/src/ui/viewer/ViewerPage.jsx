@@ -17,6 +17,7 @@ import NavPad from "./NavPad.jsx";
 import { HoverTip, Legend, StageStatus } from "./Overlays.jsx";
 import Toolbar from "./Toolbar.jsx";
 import Transport from "./Transport.jsx";
+import { StageLicenseBadge } from "../common/LicenseNotice.jsx";
 
 const NO_GROUPS = [];
 const IDLE_TRANSPORT = { drawn: 0, playing: false, count: 0 };
@@ -149,6 +150,7 @@ export default function ViewerPage({ route, dark, onToggleTheme }) {
           selected={Boolean(selection.node) || selection.group !== null}
           hasSets={sets.info.sets.length > 0}
         />
+        <StageLicenseBadge />
 
         <Drawer
           drawer={drawer}

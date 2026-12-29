@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "Patterns in the Knots: Explainable Huánuco Similarity and Procedural 3D Reconstruction for Archaeological Quipus"
-message: "If you use this software, analysis pipeline, or 3D quipu viewer in your research, please cite it using the metadata below."
+message: "If you use this software, analysis pipeline, or 3D quipu viewer in your research or derivative works, please cite it using the metadata below and retain the Apache-2.0 NOTICE attribution."
 type: software
 authors:
   - family-names: "Aquino Espinoza"
@@ -16,8 +16,8 @@ authors:
     given-names: "Christian Maxim Ricardo"
     alias: "ChristianFrisancho"
 repository-code: "https://github.com/gabrielromerod/hackaton-quipu-2026"
-url: "https://github.com/gabrielromerod/hackaton-quipu-2026"
-license: MIT
+url: "https://main.d2cqf1ir62zffl.amplifyapp.com/"
+license: Apache-2.0
 version: "2.0.0"
 date-released: "2026-12-28"
 keywords:

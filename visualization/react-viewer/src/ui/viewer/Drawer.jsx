@@ -4,6 +4,7 @@ import RecordPanel from "../panels/RecordPanel.jsx";
 import SetsPanel from "../panels/SetsPanel.jsx";
 import SimilarPanel from "../panels/SimilarPanel.jsx";
 import Icon from "../common/Icon.jsx";
+import { DrawerLicense } from "../common/LicenseNotice.jsx";
 
 // The data on the right: a tab on the edge opens it, and four tabs choose what it shows.
 export default function Drawer({
@@ -74,6 +75,7 @@ export default function Drawer({
           {drawer.tab === "cords" && <CordsPanel world={world} selected={selection.node} onSelect={onSelect} />}
           {drawer.tab === "sets" && <SetsPanel sets={sets} canApply={Boolean(world)} />}
           <KeysHelp />
+          <DrawerLicense />
         </div>
       </aside>
     </>

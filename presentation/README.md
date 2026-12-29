@@ -20,7 +20,7 @@ Requirements for PDF compilation: **Tectonic** (`brew install tectonic`) or **Te
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `data/results-snapshot.json`                | Single source of truth for every figure in the paper and slides (verified against `analysis/quipu/` and `analysis/reconstruction/`)                          |
 | `build.py`                                  | Converts `results-snapshot.json` into `generated/results.tex`, draws `QU0150 / KH0154` figures (`#6–33`), and compiles PDFs                                  |
-| `paper/paper.tex` & `paper/approach-2.tex`  | Full technical paper covering Level 1 explainable similarity, group export (`front_export.py`), 3D reconstruction, limitations, MIT license & `CITATION.cff` |
+| `paper/paper.tex` & `paper/approach-2.tex`  | Full technical paper covering Level 1 explainable similarity, group export (`front_export.py`), 3D reconstruction, limitations, Apache-2.0 license, `NOTICE` & `CITATION.cff` |
 | `pitch/pitch-body.tex`                      | Shared bilingual slide deck (`\tr{English}{Spanish}`, 10 slides; `\cut` marks slides skipped in the 3-minute slot)                                           |
 | `pitch/pitch-en.tex` & `pitch/pitch-es.tex` | English and Spanish Beamer entry points                                                                                                                      |
 | `pitch/script-es.md` & `pitch/script-en.md` | 5-minute and 3-minute speaker scripts plus jury Q&A                                                                                                          |
